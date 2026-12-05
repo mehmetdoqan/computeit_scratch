@@ -9,7 +9,8 @@
 ![Kod İzleyen ekran görüntüsü: solda blok programı, sağda renkli tahta ve kare karakter](ekran-goruntusu.png)
 
 ## Özellikler
-- 56 bölüm, 8 konu: sıralı komutlar, tekrarla, iç içe döngü, eğer / değilse / değil, olana kadar tekrarla, kendi bloğunu tanımlama, özyineleme, usta bölümleri
+- 74 bölüm, 9 konu: sıralı komutlar, tekrarla, iç içe döngü, eğer / değilse / değil, olana kadar tekrarla, kendi bloğunu tanımlama, özyineleme, değişkenler ve en sonda bunları karıştıran zor “Usta” bölümleri
+- Değişken blokları: “değişkenini … yap”, “değişkenini … değiştir”, karşılaştırma (>, <, =), “ve / veya”, toplama; değişkenlerin anlık değeri tahtanın üstünde gösterilir (kapatılabilir)
 - Kenardan geçiş: karakter tahtanın kenarından çıkınca karşı kenardan girer
 - Koşullar karakterin o an durduğu karenin rengine bakar (orijinal oyunun renkleri)
 - Yanlış adımda başa dönme, iki hatadan sonra “Çözümü izle”
@@ -29,9 +30,10 @@
 - **Süre:** İlk 20 bölüm yaklaşık bir ders saatine uygundur (Hour of Code / CodeWeek etkinlikleri için). Bölümlerin tamamı birkaç ders sürer.
 - **Bölüm seçimi:** Üstteki numaralardan istediğiniz bölüme geçebilirsiniz; bütün bölümler açıktır. Konu grupları çizgilerle ayrılmıştır.
 - **Yıldızlar:** Hatasız 3 yıldız, 1–2 hata 2 yıldız, daha fazla hata ya da çözümü izledikten sonra 1 yıldız. İlerleme o bilgisayarın tarayıcısında saklanır.
+- **Değişken değerlerini göster:** Değişkenli bölümlerde tahtanın üstündeki kutucuklar her adımdan sonra değerleri gösterir. Öğrencinin değerleri kafasında izlemesini isterseniz kapatın.
 - **Çalışan bloğu parlat:** Açıkken her doğru adımda o adımı yapan blok parlar. Daha zorlayıcı olsun isterseniz kapatın.
 - **İpuçları:** Cevap vermek yerine öğrenciye “şu an hangi bloktasın?” ve “karakter hangi renkte duruyor?” diye sorun. Uzun bölümlerde yolu kâğıda kare kare çizdirmek işe yarar.
-- **mBlock bağlantısı:** Bloklar mBlock/Scratch'teki karşılıklarıyla aynı renk ve adlardadır: hareket (mavi), kontrol (turuncu), algılama (açık mavi), operatörler (yeşil), bloklarım (pembe). Orijinal oyundaki `iken` döngüsü, mBlock'ta olduğu gibi “… olana kadar tekrarla” ile ve koşulu tersine çevrilerek gösterilir.
+- **mBlock bağlantısı:** Bloklar mBlock/Scratch'teki karşılıklarıyla aynı renk ve adlardadır: hareket (mavi), kontrol (turuncu), algılama (açık mavi), operatörler (yeşil), değişkenler (koyu turuncu), bloklarım (pembe). Orijinal oyundaki `iken` döngüsü, mBlock'ta olduğu gibi “… olana kadar tekrarla” ile ve koşulu tersine çevrilerek gösterilir.
 
 ## Bölümler
 | # | Konu | Bölüm | Tahta | Adım |
@@ -90,8 +92,26 @@
 | 52 | Özyineleme | Tırman ve dön | 8×6 | 8 |
 | 53 | Özyineleme | Ayna | 8×6 | 7 |
 | 54 | Özyineleme | Kat kat | 8×6 | 8 |
-| 55 | Usta | Son görev | 8×6 | 11 |
-| 56 | Usta | Final | 10×6 | 13 |
+| 55 | Değişkenler | Sayaç | 8×6 | 3 |
+| 56 | Değişkenler | Değiştir | 8×6 | 6 |
+| 57 | Değişkenler | Büyüyen adım | 8×6 | 9 |
+| 58 | Değişkenler | Geri sayım | 8×6 | 5 |
+| 59 | Değişkenler | Eşik | 8×6 | 6 |
+| 60 | Değişkenler | Renk sayacı | 8×6 | 8 |
+| 61 | Değişkenler | İki değişken | 8×6 | 11 |
+| 62 | Değişkenler | Değişkenli blok | 8×6 | 9 |
+| 63 | Değişkenler | Ve | 8×6 | 7 |
+| 64 | Usta | Son görev | 8×6 | 11 |
+| 65 | Usta | Final | 10×6 | 13 |
+| 66 | Usta | Sayan robot | 8×6 | 8 |
+| 67 | Usta | Sarı hızlandırır | 8×6 | 13 |
+| 68 | Usta | Merdiven ve dönüş | 8×6 | 9 |
+| 69 | Usta | Topla ve dön | 8×6 | 9 |
+| 70 | Usta | Ya da | 8×6 | 7 |
+| 71 | Usta | Fibonacci merdiveni | 8×6 | 11 |
+| 72 | Usta | Pembe say | 8×6 | 8 |
+| 73 | Usta | Büyüyen kareler | 8×6 | 24 |
+| 74 | Usta | Büyük final | 8×6 | 8 |
 
 Bölüm 22, 23, 39 ve 50 orijinal Compute It oyunundaki bölümlerin uyarlamasıdır; çözümleri orijinaliyle aynıdır.
 
