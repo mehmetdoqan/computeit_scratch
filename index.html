@@ -367,7 +367,7 @@ function load(i){S.i=i;lv=LEVELS[i];exp=run(lv);miss=0;watched=false;clearTimeou
  $('tag').textContent=`Seviye ${i+1} · ${G[lv.g]}`;$('tag').style.setProperty('--k',GC[lv.g]);
  $('ttl').textContent=lv.n;$('note').textContent=lv.note;
  let c=`<div class="script"><div class="blk ev hat">${FLAG} tıklandığında</div>${stk(lv.p)}</div>`;
- for(const f in lv.defs||{}){const d=lv.defs[f];c+=`<div class="script"><div class="blk my hat def">tanımla <span class="arg">${esc(f)}</span>${d.p.map(p=>`<span class="rp arr">${esc(p)}</span>`).join('')}</div>${stk(d.b)}</div>`}
+ for(const f in lv.defs||{}){const d=lv.defs[f];c+=`<div class="script"><div class="blk my hat def">tanımla <span>${esc(f)}</span>${d.p.map(p=>`<span class="rp arr">${esc(p)}</span>`).join('')}</div>${stk(d.b)}</div>`}
  $('code').innerHTML=c;
  const mt=$('mat');mt.style.setProperty('--cols',lv.cols);mt.style.setProperty('--rows',lv.rows);
  let h='';for(let y=0;y<lv.rows;y++)for(let x=0;x<lv.cols;x++){const k=lv.cells[x+','+y];h+=`<div class="cell ${k||''} ${lv.start.x===x&&lv.start.y===y?'s':''}" data-c="${x},${y}"></div>`}
