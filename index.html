@@ -109,15 +109,15 @@ button:focus-visible{outline:3px solid #ffd500;outline-offset:2px}
 .cell.t::after{content:"";position:absolute;inset:38%;border-radius:50%;background:#4c97ff;opacity:.55}
 .cell.x{animation:flash .5s}
 @keyframes flash{0%,60%{background:var(--bad)}}
-.bot{position:absolute;left:2px;top:2px;width:calc((100% - 4px)/var(--cols));height:calc((100% - 4px)/var(--rows));transition:transform .32s cubic-bezier(.35,.1,.3,1);z-index:2;pointer-events:none;perspective:240px}
+.bot{position:absolute;left:2px;top:2px;width:calc((100% - 4px)/var(--cols));height:calc((100% - 4px)/var(--rows));transition:transform .36s linear;z-index:2;pointer-events:none;perspective:240px}
 .bot svg{width:100%;height:100%;display:block}
 .bot .pp{transition:transform .18s}
 .bot svg{transform-origin:50% 55%;backface-visibility:visible}
-.bot.fR svg{animation:fR .32s ease-in-out}.bot.fL svg{animation:fL .32s ease-in-out}.bot.fU svg{animation:fU .32s ease-in-out}.bot.fD svg{animation:fD .32s ease-in-out}
-@keyframes fR{0%{transform:none}50%{transform:translateY(-28%) rotate(180deg) scale(1.08)}100%{transform:rotate(360deg)}}
-@keyframes fL{0%{transform:none}50%{transform:translateY(-28%) rotate(-180deg) scale(1.08)}100%{transform:rotate(-360deg)}}
-@keyframes fU{0%{transform:none}50%{transform:translateY(-22%) rotateX(180deg) scale(1.08)}100%{transform:rotateX(360deg)}}
-@keyframes fD{0%{transform:none}50%{transform:translateY(-22%) rotateX(-180deg) scale(1.08)}100%{transform:rotateX(-360deg)}}
+.bot.fR svg{animation:fR .36s linear}.bot.fL svg{animation:fL .36s linear}.bot.fU svg{animation:fU .36s linear}.bot.fD svg{animation:fD .36s linear}
+@keyframes fR{0%{transform:translateY(0%) rotate(0deg) scale(1)}25%{transform:translateY(-22.400000000000002%) rotate(90deg) scale(1.06)}50%{transform:translateY(-28%) rotate(180deg) scale(1.1)}75%{transform:translateY(-22.400000000000002%) rotate(270deg) scale(1.06)}100%{transform:translateY(0%) rotate(360deg) scale(1)}}
+@keyframes fL{0%{transform:translateY(0%) rotate(0deg) scale(1)}25%{transform:translateY(-22.400000000000002%) rotate(-90deg) scale(1.06)}50%{transform:translateY(-28%) rotate(-180deg) scale(1.1)}75%{transform:translateY(-22.400000000000002%) rotate(-270deg) scale(1.06)}100%{transform:translateY(0%) rotate(-360deg) scale(1)}}
+@keyframes fU{0%{transform:translateY(0%) rotateX(0deg) scale(1)}25%{transform:translateY(-17.6%) rotateX(90deg) scale(1.06)}50%{transform:translateY(-22%) rotateX(180deg) scale(1.1)}75%{transform:translateY(-17.6%) rotateX(270deg) scale(1.06)}100%{transform:translateY(0%) rotateX(360deg) scale(1)}}
+@keyframes fD{0%{transform:translateY(0%) rotateX(0deg) scale(1)}25%{transform:translateY(-17.6%) rotateX(-90deg) scale(1.06)}50%{transform:translateY(-22%) rotateX(-180deg) scale(1.1)}75%{transform:translateY(-17.6%) rotateX(-270deg) scale(1.06)}100%{transform:translateY(0%) rotateX(-360deg) scale(1)}}
 .bot.no{animation:shake .45s}
 @keyframes shake{20%,60%{margin-left:-6px}40%,80%{margin-left:6px}}
 .done{position:absolute;inset:0;display:none;place-content:center;text-align:center;gap:10px;background:color-mix(in srgb,var(--bg) 97%,transparent);border-radius:10px;z-index:4}
