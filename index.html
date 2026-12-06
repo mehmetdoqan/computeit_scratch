@@ -109,11 +109,15 @@ button:focus-visible{outline:3px solid #ffd500;outline-offset:2px}
 .cell.t::after{content:"";position:absolute;inset:38%;border-radius:50%;background:#4c97ff;opacity:.55}
 .cell.x{animation:flash .5s}
 @keyframes flash{0%,60%{background:var(--bad)}}
-.bot{position:absolute;left:2px;top:2px;width:calc((100% - 4px)/var(--cols));height:calc((100% - 4px)/var(--rows));transition:transform .18s ease-out;z-index:2;pointer-events:none}
+.bot{position:absolute;left:2px;top:2px;width:calc((100% - 4px)/var(--cols));height:calc((100% - 4px)/var(--rows));transition:transform .32s cubic-bezier(.35,.1,.3,1);z-index:2;pointer-events:none;perspective:240px}
 .bot svg{width:100%;height:100%;display:block}
 .bot .pp{transition:transform .18s}
-.bot.hop svg{animation:hop .18s}
-@keyframes hop{50%{transform:translateY(-8%) scale(1.04,.96)}}
+.bot svg{transform-origin:50% 55%;backface-visibility:visible}
+.bot.fR svg{animation:fR .32s ease-in-out}.bot.fL svg{animation:fL .32s ease-in-out}.bot.fU svg{animation:fU .32s ease-in-out}.bot.fD svg{animation:fD .32s ease-in-out}
+@keyframes fR{0%{transform:none}50%{transform:translateY(-28%) rotate(180deg) scale(1.08)}100%{transform:rotate(360deg)}}
+@keyframes fL{0%{transform:none}50%{transform:translateY(-28%) rotate(-180deg) scale(1.08)}100%{transform:rotate(-360deg)}}
+@keyframes fU{0%{transform:none}50%{transform:translateY(-22%) rotateX(180deg) scale(1.08)}100%{transform:rotateX(360deg)}}
+@keyframes fD{0%{transform:none}50%{transform:translateY(-22%) rotateX(-180deg) scale(1.08)}100%{transform:rotateX(-360deg)}}
 .bot.no{animation:shake .45s}
 @keyframes shake{20%,60%{margin-left:-6px}40%,80%{margin-left:6px}}
 .done{position:absolute;inset:0;display:none;place-content:center;text-align:center;gap:10px;background:color-mix(in srgb,var(--bg) 97%,transparent);border-radius:10px;z-index:4}
@@ -380,7 +384,7 @@ function prog(){$('pg').style.width=(step/exp.length*100)+'%';$('cnt').textConte
 function mon(v){const m=$('mon');if(!lv.vars.length||!$('vs').checked){m.innerHTML='';return}m.innerHTML=lv.vars.map(k=>`<span>${esc(k)}<b>${v&&k in v?v[k]:'–'}</b></span>`).join('')}
 function reset(){mon(null);step=0;pos={...lv.start};dir=ROT[exp[0]?.d]??90;busy=false;$('done').classList.remove('on');
  document.querySelectorAll('.cell.t').forEach(c=>c.classList.remove('t'));mark();place();prog()}
-function go(e){const b0=$('bot');if(e.w){b0.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>b0.style.transition=''))}pos={x:e.x,y:e.y};dir=ROT[e.d];step++;mon(e.v);document.querySelector(`[data-c="${e.x},${e.y}"]`)?.classList.add('t');mark(e.id);place();prog();const b=$('bot');b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')}
+function go(e){const b0=$('bot');if(e.w){b0.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>b0.style.transition=''))}pos={x:e.x,y:e.y};dir=ROT[e.d];step++;mon(e.v);document.querySelector(`[data-c="${e.x},${e.y}"]`)?.classList.add('t');mark(e.id);place();prog();const b=$('bot');b.classList.remove('fR','fL','fU','fD');void b.offsetWidth;b.classList.add('f'+e.d)}
 
 function press(d){if(watching||busy||!lv)return;if(step>=exp.length)return;const e=exp[step];
  if(d===e.d){go(e);$('msg').textContent='';if(step===exp.length)win();return}
@@ -399,7 +403,7 @@ function win(){mark();const st=watched?1:miss===0?3:miss<=2?2:1;S.done[S.i]=Math
  timer=setTimeout(()=>{$('done').classList.add('on');if(!last){void cd.offsetWidth;cd.classList.add('go');timer=setTimeout(()=>load(S.i+1),2000)}},300)}
 
 function watch(){clearTimeout(timer);reset();watching=true;watched=true;$('msg').textContent='Çözüm oynatılıyor. Blokları takip et.';let k=0;
- const tick=()=>{if(k<exp.length){go(exp[k++]);timer=setTimeout(tick,480)}else{timer=setTimeout(()=>{watching=false;reset();$('msg').textContent='Şimdi sen dene!'},900)}};timer=setTimeout(tick,400)}
+ const tick=()=>{if(k<exp.length){go(exp[k++]);timer=setTimeout(tick,520)}else{timer=setTimeout(()=>{watching=false;reset();$('msg').textContent='Şimdi sen dene!'},900)}};timer=setTimeout(tick,400)}
 
 $('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(b)load(+b.dataset.i)});
 document.querySelector('.pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b)press(b.dataset.d)});

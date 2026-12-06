@@ -12,6 +12,7 @@
 - 100 bölüm, 10 konu: sıralı komutlar, tekrarla, iç içe döngü, eğer / değilse / değil, olana kadar tekrarla, kendi bloğunu tanımlama, özyineleme, değişkenler bunları karıştıran zor “Usta” bölümleri ve 75–100 arası çok zor “Efsane” bölümleri
 - Değişken blokları: “değişkenini … yap”, “değişkenini … değiştir”, karşılaştırma (>, <, =), “ve / veya”, toplama, çıkarma, çarpma, bölme, mod; değişkenlerin anlık değeri tahtanın üstünde gösterilir (kapatılabilir)
 - Parametreli bloklar (“tanımla dal (n)”), birbirini çağıran bloklar ve dallanan özyineleme (ağaç, Fibonacci, Hanoi)
+- Karakter her adımda gittiği yöne doğru takla atarak bir sonraki kareye geçer
 - Kenardan geçiş: karakter tahtanın kenarından çıkınca karşı kenardan girer
 - Koşullar karakterin o an durduğu karenin rengine bakar (orijinal oyunun renkleri)
 - Yanlış adımda başa dönme, iki hatadan sonra “Çözümü izle”
