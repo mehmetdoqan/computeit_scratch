@@ -9,9 +9,8 @@
 ![Kod İzleyen ekran görüntüsü: solda blok programı, sağda renkli tahta ve kare karakter](ekran-goruntusu.png)
 
 ## Özellikler
-- 100 bölüm, 10 konu: sıralı komutlar, tekrarla, iç içe döngü, eğer / değilse / değil, olana kadar tekrarla, kendi bloğunu tanımlama, özyineleme, değişkenler bunları karıştıran zor “Usta” bölümleri ve 75–100 arası çok zor “Efsane” bölümleri
+- 100 bölüm, 10 konu: sıralı komutlar, tekrarla, iç içe döngü, eğer / değilse / değil, olana kadar tekrarla, kendi bloğunu tanımlama, özyineleme, değişkenler bunları karıştıran zor “Usta” bölümleri ve 75–100 arası çok zor “Efsane” bölümleri (Collatz, EBOB, asal ve kare sayılar, ikili sayı, rakam yürüyüşü, sarmallar, büyük labirentler)
 - Değişken blokları: “değişkenini … yap”, “değişkenini … değiştir”, karşılaştırma (>, <, =), “ve / veya”, toplama, çıkarma, çarpma, bölme, mod; değişkenlerin anlık değeri tahtanın üstünde gösterilir (kapatılabilir)
-- Parametreli bloklar (“tanımla dal (n)”), birbirini çağıran bloklar ve dallanan özyineleme (ağaç, Fibonacci, Hanoi)
 - Karakter her adımda gittiği yöne doğru takla atarak bir sonraki kareye geçer
 - Kenardan geçiş: karakter tahtanın kenarından çıkınca karşı kenardan girer
 - Koşullar karakterin o an durduğu karenin rengine bakar (orijinal oyunun renkleri)
@@ -114,32 +113,32 @@
 | 72 | Usta | Pembe say | 8×6 | 8 |
 | 73 | Usta | Büyüyen kareler | 8×6 | 24 |
 | 74 | Usta | Büyük final | 8×6 | 8 |
-| 75 | Efsane | Ping pong | 8×6 | 12 |
-| 76 | Efsane | Kat sayısı | 12×6 | 18 |
+| 75 | Efsane | Tek mi çift mi | 8×6 | 8 |
+| 76 | Efsane | Rakam yürüyüşü | 10×6 | 9 |
 | 77 | Efsane | Çarpım merdiveni | 8×6 | 10 |
 | 78 | Efsane | Üçte bir | 8×6 | 10 |
-| 79 | Efsane | Merdiven (n) | 8×6 | 18 |
+| 79 | Efsane | EBOB | 8×6 | 7 |
 | 80 | Efsane | Renkli labirent | 10×8 | 28 |
 | 81 | Efsane | Kenar ustası | 4×4 | 30 |
-| 82 | Efsane | Hanoi'nin izi | 10×6 | 21 |
-| 83 | Efsane | Tek ve çift | 10×6 | 9 |
+| 82 | Efsane | Sıfıra dikkat | 10×8 | 10 |
+| 83 | Efsane | Kare sayılar | 10×6 | 10 |
 | 84 | Efsane | Collatz | 12×8 | 16 |
 | 85 | Efsane | Pembe zinciri | 10×6 | 10 |
 | 86 | Efsane | Sarmal | 10×10 | 42 |
 | 87 | Efsane | Dönen yön | 10×10 | 28 |
-| 88 | Efsane | Ağaç | 6×6 | 28 |
+| 88 | Efsane | İkiye katla | 5×5 | 19 |
 | 89 | Efsane | Sayan labirent | 12×8 | 28 |
-| 90 | Efsane | Fibonacci ağacı | 10×6 | 22 |
+| 90 | Efsane | Bölünebilme | 8×6 | 8 |
 | 91 | Efsane | İkili sayı | 10×8 | 20 |
 | 92 | Efsane | Asal adımlar | 8×6 | 8 |
-| 93 | Efsane | Renk ve parametre | 8×6 | 10 |
-| 94 | Efsane | Basamak toplamı | 12×6 | 18 |
+| 93 | Efsane | Hız ve fren | 12×8 | 15 |
+| 94 | Efsane | İçe sarmal | 8×8 | 30 |
 | 95 | Efsane | Gizli harita | 12×8 | 18 |
 | 96 | Efsane | Kesirli dönüş | 12×6 | 19 |
-| 97 | Efsane | Ağaç ve renk | 8×8 | 18 |
+| 97 | Efsane | Gizli harita 2 | 12×8 | 15 |
 | 98 | Efsane | Sayı labirenti | 12×8 | 13 |
-| 99 | Efsane | Üçlü dallanma | 6×6 | 52 |
-| 100 | Efsane | Efsane final | 12×8 | 26 |
+| 99 | Efsane | Dört renk labirenti | 12×10 | 33 |
+| 100 | Efsane | Efsane final | 12×10 | 35 |
 
 Bölüm 22, 23, 39 ve 50 orijinal Compute It oyunundaki bölümlerin uyarlamasıdır; çözümleri orijinaliyle aynıdır.
 
