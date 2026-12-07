@@ -26,7 +26,13 @@ button:focus-visible{outline:3px solid #ffd500;outline-offset:2px}
 <body>
 
 <style>
-.top{background:var(--band);color:var(--bandink);padding:14px max(4vw,16px) 0}
+.top{background:var(--band);color:var(--bandink);padding:12px max(4vw,16px) 0;transition:background-color .6s,color .6s}
+.hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{font-weight:900;font-size:15px;padding:3px 12px;border-radius:99px;background:#0000001f}
+.chip:empty{display:none}
+.sp{flex:1}
+.hb{min-height:40px;padding:6px 14px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;font-weight:800}
+.hb.on{background:#ffffff40}
 .top h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.05;letter-spacing:-.02em}
 .top p{margin:2px 0 10px;font-weight:700}
 .lv{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:thin}
@@ -36,10 +42,86 @@ button:focus-visible{outline:3px solid #ffd500;outline-offset:2px}
 .lv .sep{flex:none;width:2px;background:#0002;margin:6px 2px}
 </style>
 <header class="top">
-  <h1>Kod İzleyen</h1>
-  <p>Blokları oku, robotu ok tuşlarıyla kodun söylediği gibi yürüt.</p>
+  <div class="hrow">
+    <h1>Kod İzleyen</h1>
+    <span class="chip" id="hch"></span>
+    <span class="sp"></span>
+    <button class="hb" id="menuBtn" hidden>Menü</button>
+    <button class="hb" id="tBtn">Eğitmen</button>
+  </div>
+  <p id="hsub">Blokları oku, karakteri ok tuşlarıyla kodun söylediği gibi yürüt.</p>
   <nav class="lv" id="lv" aria-label="Seviyeler"></nav>
 </header>
+
+<style>
+.menu{padding:clamp(20px,3vw,40px) max(4vw,16px) 48px;background:var(--ws)}
+.menu h2{margin:0 0 4px;font-size:clamp(26px,3.4vw,36px);font-weight:900;line-height:1.05;letter-spacing:-.02em}
+.menu>p{margin:0 0 20px;color:var(--soft);max-width:65ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;max-width:1240px}
+.card{position:relative;border-radius:18px;background:var(--bg);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.card .cb{background:var(--cb);color:var(--ci);padding:16px 18px 14px;display:flex;align-items:center;gap:12px}
+.card .cb b{font-size:26px;font-weight:900;line-height:1.05}
+.card .cb small{display:block;font-weight:800;opacity:.85}
+.card .badge{flex:none;width:54px;height:54px}
+.card .cbody{padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .tp{color:var(--soft);font-size:15px;line-height:1.4;margin:0}
+.card .pbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.card .pbar i{display:block;height:100%;background:var(--cb);border-radius:99px}
+.card .meta{display:flex;justify-content:space-between;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.card .meta .st{color:#d99a00}
+.card .acts{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.card .go{flex:1;min-height:44px;border-radius:12px;border:0;background:var(--cb);color:var(--ci);font-weight:900;font-size:16px}
+.card .rs{min-height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--soft);font-weight:800;padding:0 12px}
+.card.lock .cb{filter:grayscale(1);opacity:.55}
+.card.lock .go{background:var(--line);color:var(--soft);cursor:not-allowed}
+.card.bonus{border-style:dashed;border-width:2px}
+.mfoot{margin-top:22px;color:var(--soft);font-size:14px}
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:#0008;overflow:auto}
+.modal[hidden]{display:none}
+.mcard{width:min(640px,100%);background:var(--bg);color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 20px 60px #0005;max-height:calc(100dvh - 32px);overflow-y:auto}
+.mcard .mh{background:var(--band);color:var(--bandink);padding:18px 22px}
+.mcard .mh b{display:block;font-size:clamp(24px,4vw,32px);font-weight:900;line-height:1.08}
+.mcard .mh span{font-weight:800;opacity:.85}
+.mcard .mb{padding:18px 22px 22px;display:flex;flex-direction:column;gap:14px}
+.mcard .mb p{margin:0}
+.mcard ul{margin:0;padding-left:20px}
+.mcard .ex{background:var(--ws);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:22px 22px;border-radius:12px;padding:14px;overflow-x:auto}
+.mrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.fld{display:flex;flex-direction:column;gap:4px;font-weight:800}
+.fld input{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.fld input:focus{outline:3px solid #ffd500;outline-offset:1px}
+.ferr{color:var(--bad);font-weight:800;min-height:1.2em}
+.links{display:flex;flex-direction:column;gap:8px}
+.links div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.links code{flex:1 1 220px;background:var(--ws);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;overflow-wrap:anywhere}
+.links .lt{flex:none;width:110px;font-weight:900}
+.cert{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+.big-st{font-size:40px;color:#ffbf00;letter-spacing:4px;line-height:1}
+.trans{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--tb);color:var(--ti);padding:24px;text-align:center}
+.trans[hidden]{display:none}
+.trans .tc{max-width:720px;animation:tin .6s both}
+.trans b{display:block;font-size:clamp(30px,6vw,56px);font-weight:900;line-height:1.08;letter-spacing:-.02em}
+.trans span{display:block;margin-top:12px;font-weight:800;font-size:18px;opacity:.9}
+.trans::before{content:"";position:absolute;inset:0;background:var(--nb);clip-path:circle(0% at 50% 50%);animation:grow 1.6s .9s ease-in-out forwards;z-index:-1}
+.trans{isolation:isolate}
+@keyframes grow{to{clip-path:circle(150% at 50% 50%)}}
+@keyframes tin{from{opacity:0;transform:translateY(16px)}}
+body.inmenu .main{display:none}
+body.inmenu .top{padding-bottom:16px}
+.top p{margin:2px 0 0}
+body:not(.inmenu) .top p{margin-bottom:10px}
+body.inmenu .lv{display:none}
+body:not(.inmenu) #menu{display:none}
+@media(max-width:820px){body.inmenu{display:block;height:auto;overflow:auto}.menu{padding-bottom:32px}}
+</style>
+<section class="menu" id="menu" aria-label="Bölümler">
+  <h2>Bölümler</h2>
+  <p>Her bölüm bir öncekinin finali bitince açılır. Bölüm sonunda adının yazılı olduğu bir başarı belgesi seni bekliyor.</p>
+  <div class="cards" id="cards"></div>
+  <p class="mfoot">İlerlemen bu cihazda, bu tarayıcıda saklanır.</p>
+</section>
+<div class="modal" id="modal" hidden><div class="mcard" id="mcard" role="dialog" aria-modal="true"></div></div>
+<div class="trans" id="trans" hidden><div class="tc"><b id="ttext"></b><span id="tsub"></span></div></div>
 
 <style>
 .main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;min-height:calc(100% - 150px)}
@@ -91,7 +173,7 @@ button:focus-visible{outline:3px solid #ffd500;outline-offset:2px}
       <p id="note"></p>
     </div>
     <div class="scripts" id="code"></div>
-    <p class="legend">Robot her ok tuşunda bir kare ilerler ve kenardan çıkınca karşı kenardan girer. Renkler yalnızca koşul bloklarını etkiler; robot onları değiştirmez.</p>
+    <p class="legend">Karakter her ok tuşunda bir kare ilerler ve kenardan çıkınca karşı kenardan girer. Renkler yalnızca koşul bloklarını etkiler; karakter onları değiştirmez.</p>
   </section>
 
 <style>
@@ -144,7 +226,7 @@ button:focus-visible{outline:3px solid #ffd500;outline-offset:2px}
 @media(max-width:820px){
 html,body{height:100%}
 body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-.top{padding-top:8px;flex:none}.top h1{font-size:22px}.top p{display:none}.lv{padding:2px 0 8px}.lv button{width:40px;height:40px}
+.top{padding-top:8px;flex:none}.top h1{font-size:20px}.hrow{flex-wrap:nowrap;gap:6px}.hb{min-height:36px;padding:3px 10px;font-size:13px;border-width:1.5px}.chip{font-size:12px;padding:2px 8px;white-space:nowrap}.top p{display:none}.lv{padding:2px 0 8px}.lv button{width:40px;height:40px}
 .main{flex:1;min-height:0;display:flex;flex-direction:column}
 .ws{flex:1;min-height:0;overflow:auto;padding:10px 12px 16px;border-right:0;border-bottom:1px solid var(--line)}
 .info .tag{font-size:11px;margin-bottom:2px}.info h2{font-size:20px}.info p{font-size:13px;line-height:1.35;margin:2px 0 8px}.legend{display:none}
@@ -203,110 +285,135 @@ const iff=(c,b,e)=>({t:'if',c,b,e}), call=(f,...a)=>({t:'call',f,a});
 const col=v=>({t:'col',v}), not=x=>({t:'not',x});
 const set=(v,x)=>({t:'set',v,x}), chg=(v,x)=>({t:'chg',v,x}), vr=v=>({t:'var',v}), op=(o,a,b)=>({t:'op',o,a,b}), add=(a,b)=>op('+',a,b), sub=(a,b)=>op('-',a,b), mul=(a,b)=>op('×',a,b), dvd=(a,b)=>op('/',a,b), mod=(a,b)=>op('mod',a,b), arg=v=>({t:'arg',v}), fn=(p,...b)=>({p,b});
 const gt=(a,b)=>({t:'cmp',o:'>',a,b}), lt=(a,b)=>({t:'cmp',o:'<',a,b}), eq=(a,b)=>({t:'cmp',o:'=',a,b}), and=(a,b)=>({t:'and',a,b}), or=(a,b)=>({t:'or',a,b});
-const G=['Sıralı','Tekrarla','İç içe','Eğer','Olana kadar','Bloklar','Özyineleme','Usta','Değişkenler','Efsane'];
+const G=['Sıralı','Tekrarla','İç içe','Eğer','Olana kadar','Bloklar','Özyineleme','Usta','Değişkenler','Efsane','Dallanan'];
 const map=(...rows)=>rows;
 const E8=['........','........','........','........','........','........'];
 const LEVELS=[
- {g:0,n:'İlk adımlar',note:'Kod yukarıdan aşağıya, sırayla okunur. Her blok bir ok tuşu.',m:map('........','........','.S......','........','........','........'),p:[R(),R(),R()]},
- {g:0,n:'Köşeyi dön',note:'Yön değişse de sıra aynı kalır: üstteki blok önce.',m:map('........','.S......','........','........','........','........'),p:[R(),R(),D(),D(),R()]},
- {g:0,n:'Geri geri',note:'Uzun bir listede yerini kaybetme. Parmağınla takip edebilirsin.',m:map('........','........','........','........','.....S..','........'),p:[U(),U(),L(),L(),L(),U(),R()]},
- {g:0,n:'Kare çiz',note:'Dört yönü de kullan. Başladığın yere yakın bitireceksin.',m:map('........','..S.....','........','........','........','........'),p:[R(),R(),D(),D(),L(),L(),U()]},
- {g:0,n:'Uzun yol',note:'Çok sayıda blok var. Acele etme, birer birer oku.',m:map('S.......','........','........','........','........','........'),p:[R(),D(),R(),D(),R(),D(),R(),D(),L()]},
- {g:1,n:'Dünya yuvarlak',note:'Kenardan çıkan robot karşı kenardan girer. Tahta bir halka gibidir.',m:map('.S...'),p:[rep(7,R())]},
- {g:1,n:'Alttan çık, üstten gir',note:'Aşağı ve yukarı kenarlar da birbirine bağlıdır.',m:map('...','.S.','...','...'),p:[rep(6,D()),R()]},
- {g:1,n:'Beş adım',note:'“5 kez tekrarla” içindeki bloklar beş kez çalışır.',m:map('........','........','........','.S......','........','........'),p:[rep(5,R())]},
- {g:1,n:'Merdiven',note:'Döngünün içinde birden çok blok varsa hepsi sırayla tekrarlanır.',m:map('........','........','........','........','S.......','........'),p:[rep(4,R(),U())]},
- {g:1,n:'Önce ve sonra',note:'Döngüden önce ve sonra gelen bloklar yalnızca bir kez çalışır.',m:map('........','........','........','........','........','S.......'),p:[U(),rep(3,R()),rep(4,U()),L()]},
- {g:1,n:'Sayıya dikkat',note:'Döngü bitince program döngünün altından devam eder.',m:map('........','.S......','........','........','........','........'),p:[rep(2,R(),R(),D()),L()]},
- {g:1,n:'Aşağı in',note:'İki ayrı döngü arka arkaya: önce biri biter, sonra diğeri başlar.',m:map('.S......','........','........','........','........','........'),p:[rep(4,D()),rep(3,R())]},
- {g:1,n:'Geri sayım',note:'Döngünün içi sola ve yukarı gidiyor. Kaç kez olduğunu unutma.',m:map('........','........','........','........','........','.......S'),p:[rep(3,L(),L(),U())]},
- {g:1,n:'İkişer ikişer',note:'Dört kısa döngü. Hangisinde olduğunu takip et.',m:map('........','........','........','S.......','........','........'),p:[rep(2,R()),rep(2,U()),rep(2,R()),rep(2,D())]},
- {g:1,n:'Üçlü paket',note:'Döngünün içinde üç blok var, döngü de üç kez dönüyor.',m:map('S.......','........','........','........','........','........'),p:[rep(3,R(),D(),R())]},
- {g:2,n:'Basamaklar',note:'İç içe döngü: dıştaki her turda içteki döngü baştan sona çalışır.',m:map('S.......','........','........','........','........','........'),p:[rep(3,rep(2,R()),D())]},
- {g:2,n:'Testere',note:'İçteki iki döngü dıştaki her turda tekrar eder. Toplam adımı tahmin et.',m:map('........','........','........','........','S.......','........'),p:[rep(2,rep(3,U()),R(),rep(3,D()),R())]},
- {g:2,n:'Kale duvarı',note:'Dıştaki döngünün içinde bir döngü ve birkaç blok var. Sırayı koru.',m:map('..........','..........','..........','..........','S.........','..........'),p:[rep(3,rep(2,R()),U(),R(),D())]},
- {g:2,n:'Sarmal',note:'İç döngülerin hepsi farklı sayıda. Her turda dördü de çalışır.',m:map('S.......','........','........','........','........','........'),p:[rep(2,rep(3,R()),rep(3,D()),rep(2,L()),rep(2,U()))]},
- {g:2,n:'Üç katlı',note:'Döngü içinde döngü içinde döngü! En içten başlayarak düşün.',m:map('S.......','........','........','........','........','........'),p:[rep(2,rep(2,rep(2,R()),D()),L())]},
- {g:2,n:'Dalga',note:'Yukarı, sağ, aşağı, sağ. Dalga üç kez tekrar ediyor.',m:map('........','........','........','........','S.......','........'),p:[rep(3,rep(2,U()),R(),rep(2,D()),R())]},
- {g:3,n:'Turuncu çeker',note:'Orijinal oyundan bir bölüm. Koşula yukarı çıktıktan sonra bakılır.',m:map('opooo','....S'),p:[rep(5,U(),iff(col('o'),[L()]),D())]},
- {g:3,n:'Gel git',note:'İki ayrı “eğer” art arda. İkincisi, birincinin taşıdığı yeni kareye bakar. Son adımda kenardan geçiş var.',m:map('og','og','..','og','og'),s:[1,0],p:[rep(5,iff(col('o'),[R()]),iff(col('g'),[L()]),D())]},
- {g:3,n:'Kırmızıda in',note:'“Eğer” bloğu robotun o anda durduğu karenin rengine bakar.',m:map('........','S.p.....','....p...','........','........','........'),p:[rep(6,iff(col('p'),[D()],[R()]))]},
- {g:3,n:'Mavi zıplatır',note:'“Değilse” kısmı yoksa koşul yanlışken hiçbir şey yapılmaz.',m:map('........','........','........','....b...','S.b.....','........'),p:[rep(6,R(),iff(col('b'),[U()]))]},
- {g:3,n:'Tersini düşün',note:'“değil” koşulu tersine çevirir: kırmızı DEĞİLSE doğru olur.',m:map('........','S..p....','....p...','........','........','........'),p:[rep(6,iff(not(col('p')),[R()],[D()]))]},
- {g:3,n:'Üç yol',note:'İç içe “eğer”: ilk koşul yanlışsa ikinci koşula bakılır.',m:map('........','....b...','S.p.....','........','........','........'),p:[rep(7,iff(col('p'),[U()],[iff(col('b'),[D()],[R()])]))]},
- {g:3,n:'Sarı kare',note:'Sarı karede aşağı, diğerlerinde sağa.',m:map('S.y.....','...y....','........','........','........','........'),p:[rep(5,iff(col('y'),[D()],[R()]))]},
- {g:3,n:'Mavi geri iter',note:'Maviye basınca robot geri çekilip bir alt sıraya geçiyor.',m:map('........','........','S.b.....','.....b..','........','........'),p:[rep(7,R(),iff(col('b'),[L(),D()]))]},
- {g:3,n:'Değil değil',note:'İki kez “değil” birbirini götürür. Sonuç ne olur?',m:map('........','........','........','........','S.p.....','........'),p:[rep(5,iff(not(not(col('p'))),[U()],[R()]))]},
- {g:3,n:'İki renk',note:'Kırmızıda aşağı, sarıda yukarı, diğerlerinde sağa.',m:map('........','........','S.p.....','....y...','........','........'),p:[rep(8,iff(col('p'),[D()],[iff(col('y'),[U()],[R()])]))]},
- {g:3,n:'Döngüde karar',note:'Koşul her turun sonunda bir kez kontrol ediliyor.',m:map('........','........','........','S.b...b.','........','........'),p:[rep(3,rep(2,R()),iff(col('b'),[D()],[U()]))]},
- {g:4,n:'Yeşili bul',note:'“olana kadar tekrarla” her turdan önce koşula bakar. Koşul doğruysa durur.',m:map('........','........','........','S.....g.','........','........'),p:[until(col('g'),R())]},
- {g:4,n:'Engelden kaç',note:'Döngünün kaç tur süreceği yazmıyor. Kareleri izleyerek bulmalısın.',m:map('........','........','......g.','....p...','S.p.....','........'),p:[until(col('g'),iff(col('p'),[U()],[R()]))]},
- {g:4,n:'Aşağı kay',note:'Yeşil olana kadar aşağı. Kaç adım olduğunu kareler söylüyor.',m:map('...S....','........','........','........','........','...g....'),p:[until(col('g'),D())]},
- {g:4,n:'Çapraz',note:'Koşula yalnızca her turun başında bakılır, iki adımın arasında bakılmaz.',m:map('S.......','........','........','........','....g...','........'),p:[until(col('g'),R(),D())]},
- {g:4,n:'Zıplayarak',note:'Döngünün içinde bir “eğer” var. Mavi kareler yukarı zıplatıyor.',m:map('........','........','........','......y.','....b...','S.b.....'),p:[until(col('y'),R(),iff(col('b'),[U()]))]},
- {g:4,n:'Döngü içinde döngü',note:'İçteki döngü kırmızıda durur, dıştaki döngü yeşilde.',m:map('........','........','........','.....g..','.....p..','S..p....'),p:[until(col('g'),until(col('p'),R()),U())]},
- {g:4,n:'Mora ulaş',note:'Orijinal oyundan: mor olana kadar her turda renge göre tek bir yol seçilir.',m:map('......','...p..','...pp.','....p.','..o...','voooyy','vvvgyy','yyggpp','yygpp.'),s:[3,1],p:[until(col('v'),iff(col('p'),[R()],[iff(col('g'),[U()],[iff(col('o'),[L()],[iff(col('y'),[D(),L()],[D()])])])]))]},
- {g:4,n:'Paket paket',note:'Döngünün içindeki üç adım bitmeden koşula bakılmaz.',m:map('S.......','........','....g...','........','........','........'),p:[until(col('g'),R(),R(),D())]},
- {g:5,n:'Kendi bloğun',note:'Pembe “tanımla” bloğu yeni bir komut oluşturur. Adı geçtiği yerde onun içi çalışır.',m:map('........','........','........','........','........','S.......'),defs:{basamak:[R(),U()]},p:[rep(3,call('basamak')),R()]},
- {g:5,n:'Zikzak',note:'Aynı blok birçok kez çağrılabilir. Her çağrıda tanımın başından başla.',m:map('........','S.......','........','........','........','........'),defs:{zikzak:[R(),D(),R(),U()]},p:[call('zikzak'),call('zikzak'),D(),call('zikzak')]},
- {g:5,n:'Blok içinde blok',note:'Bir blok başka bir bloğu çağırabilir. Çağrı bitince kaldığın yere dön.',m:map('........','S.......','........','........','........','........'),defs:{'adım':[R(),R()],merdiven:[call('adım'),D()]},p:[call('merdiven'),call('merdiven'),call('adım'),U()]},
- {g:5,n:'Kare blok',note:'“kare” bloğu robotu bir tur döndürüp yerine getiriyor.',m:map('........','S.......','........','........','........','........'),defs:{kare:[R(),D(),L(),U()]},p:[call('kare'),R(),call('kare'),R(),call('kare')]},
- {g:5,n:'Döngülü blok',note:'Tanımın içinde bir döngü var. Her çağrıda döngü baştan çalışır.',m:map('........','S.......','........','........','........','........'),defs:{ileri:[rep(3,R())]},p:[call('ileri'),D(),call('ileri'),D()]},
- {g:5,n:'Tırmanış',note:'Döngünün içinde blok çağrısı var.',m:map('........','........','........','........','........','S.......'),defs:{'çıkış':[U(),R()]},p:[rep(2,call('çıkış'),call('çıkış'),D())]},
- {g:5,n:'Akıllı blok',note:'Bloğun içinde bir karar var. Her çağrıda kareye yeniden bakılır.',m:map('S.p.....','...p....','........','........','........','........'),defs:{bak:[iff(col('p'),[D()],[R()])]},p:[rep(6,call('bak'))]},
- {g:5,n:'İki blok',note:'İki farklı blok sırayla çağrılıyor.',m:map('S.......','........','........','........','........','........'),defs:{'koş':[R(),R()],'in':[D()]},p:[call('koş'),call('in'),call('koş'),call('in'),call('koş')]},
- {g:6,n:'Git ve dön',note:'Blok kendini çağırıyor! Çağrıdan sonraki bloklar, iç çağrılar bitince sırayla çalışır.',m:map('........','........','........','........','S..g....','........'),defs:{'yürü':[iff(not(col('g')),[R(),call('yürü'),U()])]},p:[call('yürü')]},
- {g:6,n:'Koyu yol',note:'Orijinal oyundan: her koyu karede blok kendini yeniden çağırır.',m:map('gbd......','..b......','gbpbd....','....b....','gbdbpbdbd'),s:[8,4],defs:{yol:[L(),L(),iff(col('p'),[call('atlatma')]),iff(col('d'),[call('yol')])],atlatma:[U(),U()]},p:[call('yol')]},
- {g:6,n:'Yeşile koş',note:'Blok yeşil değilse bir adım atıp kendini yeniden çağırıyor.',m:map('........','........','S....g..','........','........','........'),defs:{'koş':[iff(not(col('g')),[R(),call('koş')])]},p:[call('koş'),D()]},
- {g:6,n:'Tırman ve dön',note:'Önce bütün yukarı adımlar, sonra bütün sağa adımlar gelir. Neden?',m:map('........','.y......','........','........','........','.S......'),defs:{'tırman':[iff(not(col('y')),[U(),call('tırman'),R()])]},p:[call('tırman')]},
- {g:6,n:'Ayna',note:'Kaç kez sağa gittiysen o kadar aşağı inersin.',m:map('S..g....','........','........','........','........','........'),defs:{ayna:[iff(not(col('g')),[R(),call('ayna'),D()])]},p:[call('ayna'),L()]},
- {g:6,n:'Kat kat',note:'Çağrıdan sonra blok yok. Robot yeşile kadar merdiven çıkar.',m:map('........','....g...','........','........','........','S.......'),defs:{merdiven:[iff(not(col('g')),[R(),U(),call('merdiven')])]},p:[call('merdiven')]},
- {g:8,n:'Sayaç',note:'Turuncu blok bir değişken oluşturur. “a kez tekrarla” döngüsü a\'nın o anki değeri kadar döner.',m:map('........','........','.S......','........','........','........'),p:[set('a',3),rep(vr('a'),R())]},
- {g:8,n:'Değiştir',note:'“değiştir” bloğu değişkene ekleme yapar. 2\'ye 2 eklenince ne olur?',m:map('S.......','........','........','........','........','........'),p:[set('a',2),rep(vr('a'),R()),chg('a',2),rep(vr('a'),D())]},
- {g:8,n:'Büyüyen adım',note:'Her turun sonunda a bir artıyor, yani adımlar uzuyor.',m:map('S.......','........','........','........','........','........'),p:[set('a',1),rep(3,rep(vr('a'),R()),D(),chg('a',1))]},
- {g:8,n:'Geri sayım',note:'a sıfır olana kadar döngü sürer. Her turda a bir azalıyor.',m:map('........','........','........','........','........','..S.....'),p:[set('a',4),until(eq(vr('a'),0),U(),chg('a',-1)),R()]},
- {g:8,n:'Eşik',note:'Karşılaştırma bloğu: a 3\'ten büyük olunca yön değişir.',m:map('........','S.......','........','........','........','........'),p:[set('a',0),rep(6,chg('a',1),iff(gt(vr('a'),3),[D()],[R()]))]},
- {g:8,n:'Renk sayacı',note:'Robot mavi karelere bastıkça a artar. Sonunda a kadar yukarı çıkar.',m:map('........','........','........','........','S.b.b.g.','........'),p:[set('a',0),until(col('g'),R(),iff(col('b'),[chg('a',1)])),rep(vr('a'),U())]},
- {g:8,n:'İki değişken',note:'a satır sayısını, b adım sayısını tutuyor.',m:map('........','S.......','........','........','........','........'),p:[set('a',2),set('b',3),rep(vr('a'),rep(vr('b'),R()),D()),rep(vr('b'),U())]},
- {g:8,n:'Değişkenli blok',note:'Blok her çağrıldığında a\'yı bir azaltıyor. Bir sonraki çağrıda adım kısalır.',m:map('........','........','........','........','........','S.......'),defs:{basamak:[rep(vr('a'),R()),U(),chg('a',-1)]},p:[set('a',3),call('basamak'),call('basamak'),call('basamak')]},
- {g:8,n:'Ve',note:'İki koşul da doğruysa “ve” doğrudur: a hem 2\'den büyük hem 6\'dan küçük olmalı.',m:map('S.......','........','........','........','........','........'),p:[set('a',0),rep(7,chg('a',1),iff(and(gt(vr('a'),2),lt(vr('a'),6)),[D()],[R()]))]},
- {g:7,n:'Son görev',note:'Hepsi bir arada: döngü, koşul ve kendi bloğun.',m:map('........','........','........','S.b..b.g','........','........'),defs:{'kaçış':[U(),R(),R(),D()]},p:[until(col('g'),iff(col('b'),[call('kaçış')],[R()]))]},
- {g:7,n:'Final',note:'Blok içinde döngü, döngü içinde karar, karar içinde blok.',m:map('..........','..........','S.p...p..g','..........','..........','..........'),defs:{tara:[until(col('g'),iff(col('p'),[call('kaç')],[R()]))],'kaç':[D(),R(),R(),U()]},p:[call('tara')]},
- {g:7,n:'Sayan robot',note:'Blok pembeye kadar yürürken adımlarını sayıyor. Sonra o kadar aşağı iniyor.',m:map('S...p...','........','........','........','........','........'),defs:{ilerle:[until(col('p'),R(),chg('a',1))]},p:[set('a',0),call('ilerle'),rep(vr('a'),D())]},
- {g:7,n:'Sarı hızlandırır',note:'Sarı kareye basmak adımı uzatır. Dikkat: robot kenardan geçebilir.',m:map('Sy......','...y....','........','........','........','........'),p:[set('a',1),rep(4,rep(vr('a'),R()),iff(col('y'),[chg('a',1)]),D())]},
- {g:7,n:'Merdiven ve dönüş',note:'Blok kendini çağırıyor ve her seferinde a azalıyor. a sıfır olunca geri dönüş başlar.',m:map('........','........','........','........','S.......','........'),defs:{merdiven:[iff(gt(vr('a'),0),[R(),U(),chg('a',-1),call('merdiven'),D()])]},p:[set('a',3),call('merdiven')]},
- {g:7,n:'Topla ve dön',note:'Mavi karelerde yukarı çıkılır ve sayılır. Yeşilden sonra sayılan kadar sola gidilir.',m:map('........','........','.....g..','...b....','S.b.....','........'),defs:{'zıpla':[iff(col('b'),[U(),chg('a',1)],[R()])]},p:[set('a',0),until(col('g'),call('zıpla')),rep(vr('a'),L())]},
- {g:7,n:'Ya da',note:'“veya”: iki koşuldan biri doğruysa yeter.',m:map('S.p.....','..y.....','.....g..','........','........','........'),p:[until(col('g'),iff(or(col('p'),col('y')),[D()],[R()]))]},
- {g:7,n:'Fibonacci merdiveni',note:'Her basamak önceki iki basamağın toplamı kadar uzun: 1, 1, 2, 3...',m:map('S.......','........','........','........','........','........'),p:[set('a',1),set('b',1),rep(4,rep(vr('a'),R()),D(),set('c',add(vr('a'),vr('b'))),set('a',vr('b')),set('b',vr('c')))]},
- {g:7,n:'Pembe say',note:'Kendini çağıran blok pembe kareleri sayıyor. Sayım bitince a kadar yukarı.',m:map('........','........','........','........','........','S.p.p.g.'),defs:{ara:[iff(not(col('g')),[R(),iff(col('p'),[chg('a',1)]),call('ara')])]},p:[set('a',0),call('ara'),rep(vr('a'),U())]},
- {g:7,n:'Büyüyen kareler',note:'Her turda kare bir büyüyor ve robot başladığı yere dönüyor.',m:map('........','.S......','........','........','........','........'),defs:{kare:[rep(vr('a'),R()),rep(vr('a'),D()),rep(vr('a'),L()),rep(vr('a'),U())]},p:[set('a',1),rep(3,call('kare'),chg('a',1))]},
- {g:7,n:'Büyük final',note:'Renk, değişken, karşılaştırma ve kendi bloğun bir arada.',m:map('........','S.y..y..','........','........','.....g..','........'),defs:{'adım':[iff(col('y'),[chg('a',1)]),iff(gt(vr('a'),1),[D()],[R()])]},p:[set('a',0),until(col('g'),call('adım'))]},
- {g:9,n:'Tek mi çift mi',note:'a mod 2 kalanı verir: çift sayılarda 0, tek sayılarda 1. Çiftse aşağı, tekse sağa.',m:map('S.......','........','........','........','........','........'),p:[set('a',0),rep(8,chg('a',1),iff(eq(mod(vr('a'),2),0),[D()],[R()]))]},
- {g:9,n:'Rakam yürüyüşü',note:'n mod 10 sayının son rakamını verir. O rakam kadar sağa, sonra aşağı; son rakam silinir.',m:map('S.........','..........','..........','..........','..........','..........'),p:[set('n',312),until(eq(vr('n'),0),set('d',mod(vr('n'),10)),rep(vr('d'),R()),D(),set('n',dvd(sub(vr('n'),vr('d')),10)))]},
- {g:9,n:'Çarpım merdiveni',note:'a her turda ikiye katlanıyor: 1, 2, 4...',m:map('S.......','........','........','........','........','........'),p:[set('a',1),rep(3,rep(vr('a'),R()),D(),set('a',mul(vr('a'),2)))]},
- {g:9,n:'Üçte bir',note:'mod, bölmeden kalanı verir. a 3\'e tam bölündüğü turlarda (3, 6, 9) bir adım aşağı, diğer turlarda sağa gidilir. Koşula her turda yeniden bakılır.',m:map('S.......','........','........','........','........','........'),p:[set('a',0),rep(10,chg('a',1),iff(eq(mod(vr('a'),3),0),[D()],[R()]))]},
- {g:9,n:'EBOB',note:'Büyük olandan küçüğü çıkar; ikisi eşit olunca EBOB bulunur. Sonra EBOB kadar yukarı.',m:map('........','........','........','.S......','........','........'),p:[set('a',26),set('b',10),until(eq(vr('a'),vr('b')),iff(gt(vr('a'),vr('b')),[set('a',sub(vr('a'),vr('b'))),R()],[set('b',sub(vr('b'),vr('a'))),D()])),rep(vr('a'),U())]},
- {g:9,n:'Renkli labirent',note:'Pembe yukarı, sarı aşağı, turuncu sola götürür; gri karelerde sağa gidilir. Mora kadar.',m:map('...v......','..poooooo.','......y.p.','...p..y.p.','...p..y.p.','S..p..y.p.','........p.','..........'),p:[until(col('v'),iff(col('p'),[U()],[iff(col('y'),[D()],[iff(col('o'),[L()],[R()])])]))]},
- {g:9,n:'Kenar ustası',note:'4×4 tahtada uzun adımlar: robot defalarca kenardan geçer. Yerini kalanla bul.',m:map('S...','....','....','....'),p:[set('a',2),rep(4,rep(vr('a'),R()),D(),chg('a',3))]},
- {g:9,n:'Sıfıra dikkat',note:'Rakam yürüyüşünün zoru: 0 rakamında hiç sağa gidilmez ama aşağı yine gidilir.',m:map('S.........','..........','..........','..........','..........','..........','..........','..........'),p:[set('n',2031),until(eq(vr('n'),0),set('d',mod(vr('n'),10)),rep(vr('d'),R()),D(),set('n',dvd(sub(vr('n'),vr('d')),10)))]},
- {g:9,n:'Kare sayılar',note:'İç döngü k × k sayısını a\'ya yetiştiriyor. a bir kare sayıysa (1, 4, 9) yukarı, değilse sağa.',m:map('..........','..........','..........','..........','..........','S.........'),p:[set('a',0),rep(10,chg('a',1),set('k',1),until(gt(mul(vr('k'),vr('k')),sub(vr('a'),1)),chg('k',1)),iff(eq(mul(vr('k'),vr('k')),vr('a')),[U()],[R()]))]},
- {g:9,n:'Collatz',note:'Çiftse ikiye böl ve sağa, tekse 3 ile çarpıp 1 ekle ve yukarı. a 1 olunca dur.',m:map('............','............','............','............','............','............','............','S...........'),p:[set('a',7),until(eq(vr('a'),1),iff(eq(mod(vr('a'),2),0),[R(),set('a',dvd(vr('a'),2))],[U(),set('a',add(mul(vr('a'),3),1))]))]},
- {g:9,n:'Pembe zinciri',note:'“veya” ile iki durma koşulu: yeşil ya da a 3\'ü geçerse.',m:map('S.p.......','...p.p....','......p...','.......g..','..........','..........'),p:[set('a',0),until(or(col('g'),gt(vr('a'),3)),R(),iff(col('p'),[chg('a',1),D()]))]},
- {g:9,n:'Sarmal',note:'Her iki yönde bir adım uzuyor. 42 adımlık bir sarmal.',m:map('..........','..........','..........','..........','....S.....','..........','..........','..........','..........','..........'),p:[set('a',1),rep(3,rep(vr('a'),R()),rep(vr('a'),D()),chg('a',1),rep(vr('a'),L()),rep(vr('a'),U()),chg('a',1))]},
- {g:9,n:'Dönen yön',note:'d = a mod 4 hangi yöne gidileceğini seçiyor, a da adım sayısı.',m:map('..........','..........','..........','..........','....S.....','..........','..........','..........','..........','..........'),p:[set('a',0),rep(7,chg('a',1),set('d',mod(vr('a'),4)),iff(eq(vr('d'),1),[rep(vr('a'),R())],[iff(eq(vr('d'),2),[rep(vr('a'),D())],[iff(eq(vr('d'),3),[rep(vr('a'),L())],[rep(vr('a'),U())])])]))]},
- {g:9,n:'İkiye katla',note:'Adım her turda ikiye katlanıyor ama tahta 5 kare: her 5 sağ adımda aynı sütuna dönülür.',m:map('S....','.....','.....','.....','.....'),p:[set('a',1),rep(4,rep(vr('a'),R()),D(),set('a',mul(vr('a'),2)))]},
- {g:9,n:'Sayan labirent',note:'Labirentteki pembe kareleri say. Mora varınca o kadar aşağı in.',m:map('............','............','...........y','........p..y','......y.p..y','..p...y.p..v','S.p.....p...','............'),p:[set('a',0),until(col('v'),iff(col('p'),[U(),chg('a',1)],[iff(col('y'),[D()],[R()])])),rep(vr('a'),D())]},
- {g:9,n:'Bölünebilme',note:'6\'ya bölünen aşağı, yalnız 2\'ye bölünen sağa, yalnız 3\'e bölünen yukarı. Hiçbiri değilse o turda hareket yok!',m:map('........','........','S.......','........','........','........'),p:[set('a',0),rep(12,chg('a',1),iff(and(eq(mod(vr('a'),2),0),eq(mod(vr('a'),3),0)),[D()],[iff(eq(mod(vr('a'),2),0),[R()],[iff(eq(mod(vr('a'),3),0),[U()])])]))]},
- {g:9,n:'İkili sayı',note:'Her sayıyı ikilik tabanda yaz: 1 ise sağa, 0 ise yukarı. Her sayıdan sonra aşağı.',m:map('S.........','..........','..........','..........','..........','..........','..........','..........'),p:[set('a',0),rep(6,chg('a',1),set('b',vr('a')),until(eq(vr('b'),0),iff(eq(mod(vr('b'),2),1),[R()],[U()]),set('b',dvd(sub(vr('b'),mod(vr('b'),2)),2))),D())]},
- {g:9,n:'Asal adımlar',note:'2\'den 9\'a kadar her sayı için: asalsa yukarı, değilse sağa. Bölen arayan iç döngüye dikkat.',m:map('........','........','........','........','........','S.......'),p:[set('a',2),rep(8,set('d',2),until(or(gt(mul(vr('d'),vr('d')),vr('a')),eq(mod(vr('a'),vr('d')),0)),chg('d',1)),iff(gt(mul(vr('d'),vr('d')),vr('a')),[U()],[R()]),chg('a',1))]},
- {g:9,n:'Hız ve fren',note:'h hızdır: her turda h kadar sağa. Mavi hızlandırıp aşağı, turuncu yavaşlatıp yukarı götürür.',m:map('............','............','Sb..........','...b....b...','......o....v','............','............','............'),p:[set('h',1),until(col('v'),rep(vr('h'),R()),iff(col('b'),[chg('h',1),D()],[iff(col('o'),[chg('h',-1),U()])]))]},
- {g:9,n:'İçe sarmal',note:'Sarmal dıştan içe kıvrılıyor: her iki yönde bir adım kısalıyor. a 1\'den küçük olunca dur.',m:map('........','.S......','........','........','........','........','........','........'),p:[set('a',5),until(lt(vr('a'),1),rep(vr('a'),R()),rep(vr('a'),D()),chg('a',-1),rep(vr('a'),L()),rep(vr('a'),U()),chg('a',-1))]},
- {g:9,n:'Gizli harita',note:'Kurallar bir bloğun içinde. Mavi a\'yı artırır ve yukarı götürür, sarı a kadar geri götürür.',m:map('............','............','............','............','.....y....g.','....b...b...','S.b.........','............'),defs:{'adım':[iff(col('b'),[chg('a',1),U(),R()],[iff(col('y'),[rep(vr('a'),L()),D(),rep(vr('a'),R()),R()],[R()])])]},p:[set('a',0),until(col('g'),call('adım'))]},
- {g:9,n:'Kesirli dönüş',note:'Bölme ve çıkarma bir arada. a her turda yarıya iniyor, b\'den çıkarılıyor.',m:map('S...........','............','............','............','............','............'),p:[set('a',8),set('b',15),rep(4,rep(vr('a'),R()),D(),set('b',sub(vr('b'),vr('a'))),set('a',dvd(vr('a'),2))),rep(vr('b'),L())]},
- {g:9,n:'Gizli harita 2',note:'Kurallar bloğun içinde. Pembe yukarı çıkarıp sayar, sarı sayı kadar aşağı indirip sayacı sıfırlar.',m:map('............','............','.....y......','...p....y...','S.p...p..v..','............','............','............'),defs:{kural:[iff(col('p'),[U(),chg('a',1)],[iff(col('y'),[rep(vr('a'),D()),set('a',0),R()],[R()])])]},p:[set('a',0),until(col('v'),call('kural'))]},
- {g:9,n:'Sayı labirenti',note:'Mavi a’yı ikiye katlar ve aşağı indirir, turuncu a’yı bir azaltır ve yukarı çıkarır. a kadar sağa, mora kadar.',m:map('.......o....','............','............','............','............','............','Sb..........','...b......v.'),p:[set('a',1),until(col('v'),rep(vr('a'),R()),iff(col('b'),[set('a',mul(vr('a'),2)),D()],[iff(col('o'),[chg('a',-1),U()])]))]},
- {g:9,n:'Dört renk labirenti',note:'Pembe yukarı, sarı aşağı, turuncu sola götürür; gri karelerde sağa. Uzun bir yol, mora kadar.',m:map('............','........y...','..p.....y...','..p.......y.','..poo.....y.','....p.....y.','....p.....y.','....p.....y.','....p.....y.','S...p..vooo.'),p:[until(col('v'),iff(col('p'),[U()],[iff(col('y'),[D()],[iff(col('o'),[L()],[R()])])]))]},
- {g:9,n:'Efsane final',note:'Labirent, sayaç ve mod bir arada: pembeleri say, mora varınca (sayı mod 4) kadar sola.',m:map('............','............','............','...........y','........p..y','......y.pyoo','..p...y.py..','..p...y.py..','S.p...y.py..','........p..v'),p:[set('a',0),until(col('v'),iff(col('p'),[U(),chg('a',1)],[iff(col('y'),[D()],[iff(col('o'),[L()],[R()])])])),rep(mod(vr('a'),4),L())]}
+ {c:0,g:0,n:'İlk adımlar',note:'Kod yukarıdan aşağıya, sırayla okunur. Her blok bir ok tuşu.',m:map('........','........','.S......','........','........','........'),p:[R(),R(),R()]},
+ {c:0,g:0,n:'Köşeyi dön',note:'Yön değişse de sıra aynı kalır: üstteki blok önce.',m:map('........','.S......','........','........','........','........'),p:[R(),R(),D(),D(),R()]},
+ {c:0,g:0,n:'Geri geri',note:'Uzun bir listede yerini kaybetme. Parmağınla takip edebilirsin.',m:map('........','........','........','........','.....S..','........'),p:[U(),U(),L(),L(),L(),U(),R()]},
+ {c:0,g:0,n:'Kare çiz',note:'Dört yönü de kullan. Başladığın yere yakın bitireceksin.',m:map('........','..S.....','........','........','........','........'),p:[R(),R(),D(),D(),L(),L(),U()]},
+ {c:0,g:0,n:'Uzun yol',note:'Çok sayıda blok var. Acele etme, birer birer oku.',m:map('S.......','........','........','........','........','........'),p:[R(),D(),R(),D(),R(),D(),R(),D(),L()]},
+ {c:0,g:1,n:'Beş adım',note:'“5 kez tekrarla” içindeki bloklar beş kez çalışır.',m:map('........','........','........','.S......','........','........'),p:[rep(5,R())]},
+ {c:0,g:1,n:'Merdiven',note:'Döngünün içinde birden çok blok varsa hepsi sırayla tekrarlanır.',m:map('........','........','........','........','S.......','........'),p:[rep(4,R(),U())]},
+ {c:0,g:1,n:'Önce ve sonra',note:'Döngüden önce ve sonra gelen bloklar yalnızca bir kez çalışır.',m:map('........','........','........','........','........','S.......'),p:[U(),rep(3,R()),rep(4,U()),L()]},
+ {c:0,g:1,n:'Sayıya dikkat',note:'Döngü bitince program döngünün altından devam eder.',m:map('........','.S......','........','........','........','........'),p:[rep(2,R(),R(),D()),L()]},
+ {c:0,g:1,n:'Geri sayım',note:'Döngünün içi sola ve yukarı gidiyor. Kaç kez olduğunu unutma.',m:map('........','........','........','........','........','.......S'),p:[rep(3,L(),L(),U())]},
+ {c:0,g:1,n:'Üçlü paket',note:'Döngünün içinde üç blok var, döngü de üç kez dönüyor.',m:map('S.......','........','........','........','........','........'),p:[rep(3,R(),D(),R())]},
+ {c:0,g:1,n:'Dünya yuvarlak',note:'Kenardan çıkan robot karşı kenardan girer. Tahta bir halka gibidir.',m:map('.S...'),p:[rep(7,R())]},
+ {c:0,g:1,n:'Alttan çık, üstten gir',note:'Aşağı ve yukarı kenarlar da birbirine bağlıdır.',m:map('...','.S.','...','...'),p:[rep(6,D()),R()]},
+ {c:0,g:2,n:'Basamaklar',note:'İç içe döngü: dıştaki her turda içteki döngü baştan sona çalışır.',m:map('S.......','........','........','........','........','........'),p:[rep(3,rep(2,R()),D())]},
+ {c:0,g:2,n:'Testere',note:'İçteki iki döngü dıştaki her turda tekrar eder. Toplam adımı tahmin et.',m:map('........','........','........','........','S.......','........'),p:[rep(2,rep(3,U()),R(),rep(3,D()),R())]},
+ {c:0,g:2,n:'Kale duvarı',note:'Dıştaki döngünün içinde bir döngü ve birkaç blok var. Sırayı koru.',m:map('..........','..........','..........','..........','S.........','..........'),p:[rep(3,rep(2,R()),U(),R(),D())]},
+ {c:0,g:2,n:'Sarmal',note:'İç döngülerin hepsi farklı sayıda. Her turda dördü de çalışır.',m:map('S.......','........','........','........','........','........'),p:[rep(2,rep(3,R()),rep(3,D()),rep(2,L()),rep(2,U()))]},
+ {c:0,g:2,n:'Üç katlı',note:'Döngü içinde döngü içinde döngü! En içten başlayarak düşün.',m:map('S.......','........','........','........','........','........'),p:[rep(2,rep(2,rep(2,R()),D()),L())]},
+ {c:0,g:2,n:'Dalga',note:'Yukarı, sağ, aşağı, sağ. Dalga üç kez tekrar ediyor.',m:map('........','........','........','........','S.......','........'),p:[rep(3,rep(2,U()),R(),rep(2,D()),R())]},
+ {c:0,g:2,n:'Uzun basamak',note:'İçteki iki döngü sırayla çalışıyor, dıştaki döngü ikisini birlikte tekrarlıyor.',m:map('S.......','........','........','........','........','........'),p:[rep(2,rep(3,R()),rep(2,D()))]},
+ {c:0,g:3,n:'Kırmızıda in',note:'“Eğer” bloğu robotun o anda durduğu karenin rengine bakar.',m:map('........','S.p.....','....p...','........','........','........'),p:[rep(6,iff(col('p'),[D()],[R()]))]},
+ {c:0,g:3,n:'Mavi zıplatır',note:'“Değilse” kısmı yoksa koşul yanlışken hiçbir şey yapılmaz.',m:map('........','........','........','....b...','S.b.....','........'),p:[rep(6,R(),iff(col('b'),[U()]))]},
+ {c:0,g:3,n:'Tersini düşün',note:'“değil” koşulu tersine çevirir: kırmızı DEĞİLSE doğru olur.',m:map('........','S..p....','....p...','........','........','........'),p:[rep(6,iff(not(col('p')),[R()],[D()]))]},
+ {c:0,g:3,n:'Değil değil',note:'İki kez “değil” birbirini götürür. Sonuç ne olur?',m:map('........','........','........','........','S.p.....','........'),p:[rep(5,iff(not(not(col('p'))),[U()],[R()]))]},
+ {c:0,g:3,n:'Üç yol',note:'İç içe “eğer”: ilk koşul yanlışsa ikinci koşula bakılır.',m:map('........','....b...','S.p.....','........','........','........'),p:[rep(7,iff(col('p'),[U()],[iff(col('b'),[D()],[R()])]))]},
+ {c:0,g:3,n:'İki renk',note:'Kırmızıda aşağı, sarıda yukarı, diğerlerinde sağa.',m:map('........','........','S.p.....','....y...','........','........'),p:[rep(8,iff(col('p'),[D()],[iff(col('y'),[U()],[R()])]))]},
+ {c:0,g:3,n:'Mavi geri iter',note:'Maviye basınca robot geri çekilip bir alt sıraya geçiyor.',m:map('........','........','S.b.....','.....b..','........','........'),p:[rep(7,R(),iff(col('b'),[L(),D()]))]},
+ {c:0,g:3,n:'Döngüde karar',note:'Koşul her turun sonunda bir kez kontrol ediliyor.',m:map('........','........','........','S.b...b.','........','........'),p:[rep(3,rep(2,R()),iff(col('b'),[D()],[U()]))]},
+ {c:0,g:3,n:'Turuncu çeker',note:'Orijinal oyundan bir bölüm. Koşula yukarı çıktıktan sonra bakılır.',m:map('opooo','....S'),p:[rep(5,U(),iff(col('o'),[L()]),D())]},
+ {c:0,g:3,n:'Gel git',note:'İki ayrı “eğer” art arda. İkincisi, birincinin taşıdığı yeni kareye bakar. Son adımda kenardan geçiş var.',m:map('og','og','..','og','og'),s:[1,0],p:[rep(5,iff(col('o'),[R()]),iff(col('g'),[L()]),D())]},
+ {c:1,g:2,n:'Çift testere',note:'Dıştaki her turda iki iç döngü sırayla çalışır: önce yukarı-sağ, sonra aşağı-sağ.',m:map('..........','..........','..........','S.........','..........','..........'),p:[rep(2,rep(2,U(),R()),rep(2,D(),R()))]},
+ {c:1,g:2,n:'Kutu içinde kutu',note:'Her turda bir kutu çiziliyor ama robot başladığı yere dönmüyor. Bir kare kayıyor.',m:map('S.......','........','........','........','........','........'),p:[rep(2,rep(2,R()),rep(2,D()),L(),U())]},
+ {c:1,g:2,n:'Üçlü merdiven',note:'Üç basamak: her basamakta iki sağa, üç yukarı, iki aşağı.',m:map('........','........','........','........','........','S.......'),p:[rep(3,rep(2,R()),rep(3,U()),rep(2,D()))]},
+ {c:1,g:2,n:'Dağ ve vadi',note:'İç döngüler çapraz çiziyor: iki kez aşağı inip iki kez çıkıyor.',m:map('..........','S.........','..........','..........','..........','..........'),p:[rep(2,rep(2,R(),D()),rep(2,R(),U()))]},
+ {c:1,g:3,n:'Renkli testere',note:'İç döngüde her adımdan sonra karar: pembedeysen yukarı, değilse aşağı.',m:map('..........','..........','S..p......','..p...p...','..........','..........'),p:[rep(3,rep(2,R(),iff(col('p'),[U()],[D()])))]},
+ {c:1,g:3,n:'Döngüde üç yol',note:'İç döngüde değilse eğer zinciri, her iç döngüden sonra bir aşağı.',m:map('..........','..........','S.y.b.....','.....y....','..........','..........'),p:[rep(2,rep(4,iff(col('y'),[U()],[iff(col('b'),[D()],[R()])])),D())]},
+ {c:1,g:3,n:'Yeşilde değil',note:'“değil”: yeşil olmayan karelerde sağa, yeşilde aşağı. Her tur sonunda bir aşağı daha.',m:map('S.g.....','........','....g...','........','........','........'),p:[rep(3,rep(3,iff(not(col('g')),[R()],[D()])),D())]},
+ {c:1,g:3,n:'Karar zinciri',note:'Turuncu iki yukarı, pembe iki aşağı götürür. Kararlara her sağa adımdan sonra bakılır.',m:map('..p.....','........','So..o...','........','........','........'),p:[rep(4,R(),iff(col('o'),[rep(2,U())],[iff(col('p'),[rep(2,D())])]))]},
+ {c:1,g:4,n:'Yeşili bul',note:'“olana kadar tekrarla” her turdan önce koşula bakar. Koşul doğruysa durur.',m:map('........','........','........','S.....g.','........','........'),p:[until(col('g'),R())]},
+ {c:1,g:4,n:'Engelden kaç',note:'Döngünün kaç tur süreceği yazmıyor. Kareleri izleyerek bulmalısın.',m:map('........','........','......g.','....p...','S.p.....','........'),p:[until(col('g'),iff(col('p'),[U()],[R()]))]},
+ {c:1,g:4,n:'Aşağı kay',note:'Yeşil olana kadar aşağı. Kaç adım olduğunu kareler söylüyor.',m:map('...S....','........','........','........','........','...g....'),p:[until(col('g'),D())]},
+ {c:1,g:4,n:'Çapraz',note:'Koşula yalnızca her turun başında bakılır, iki adımın arasında bakılmaz.',m:map('S.......','........','........','........','....g...','........'),p:[until(col('g'),R(),D())]},
+ {c:1,g:4,n:'Zıplayarak',note:'Döngünün içinde bir “eğer” var. Mavi kareler yukarı zıplatıyor.',m:map('........','........','........','......y.','....b...','S.b.....'),p:[until(col('y'),R(),iff(col('b'),[U()]))]},
+ {c:1,g:4,n:'Döngü içinde döngü',note:'İçteki döngü kırmızıda durur, dıştaki döngü yeşilde.',m:map('........','........','........','.....g..','.....p..','S..p....'),p:[until(col('g'),until(col('p'),R()),U())]},
+ {c:1,g:4,n:'Paket paket',note:'Döngünün içindeki üç adım bitmeden koşula bakılmaz.',m:map('S.......','........','....g...','........','........','........'),p:[until(col('g'),R(),R(),D())]},
+ {c:1,g:4,n:'Mora ulaş',note:'Orijinal oyundan: mor olana kadar her turda renge göre tek bir yol seçilir.',m:map('......','...p..','...pp.','....p.','..o...','voooyy','vvvgyy','yyggpp','yygpp.'),s:[3,1],p:[until(col('v'),iff(col('p'),[R()],[iff(col('g'),[U()],[iff(col('o'),[L()],[iff(col('y'),[D(),L()],[D()])])])]))]},
+ {c:1,g:5,n:'Kendi bloğun',note:'Pembe “tanımla” bloğu yeni bir komut oluşturur. Adı geçtiği yerde onun içi çalışır.',m:map('........','........','........','........','........','S.......'),defs:{basamak:[R(),U()]},p:[rep(3,call('basamak')),R()]},
+ {c:1,g:5,n:'Zikzak',note:'Aynı blok birçok kez çağrılabilir. Her çağrıda tanımın başından başla.',m:map('........','S.......','........','........','........','........'),defs:{zikzak:[R(),D(),R(),U()]},p:[call('zikzak'),call('zikzak'),D(),call('zikzak')]},
+ {c:1,g:5,n:'Blok içinde blok',note:'Bir blok başka bir bloğu çağırabilir. Çağrı bitince kaldığın yere dön.',m:map('........','S.......','........','........','........','........'),defs:{'adım':[R(),R()],merdiven:[call('adım'),D()]},p:[call('merdiven'),call('merdiven'),call('adım'),U()]},
+ {c:1,g:5,n:'Kare blok',note:'“kare” bloğu robotu bir tur döndürüp yerine getiriyor.',m:map('........','S.......','........','........','........','........'),defs:{kare:[R(),D(),L(),U()]},p:[call('kare'),R(),call('kare'),R(),call('kare')]},
+ {c:1,g:5,n:'Döngülü blok',note:'Tanımın içinde bir döngü var. Her çağrıda döngü baştan çalışır.',m:map('........','S.......','........','........','........','........'),defs:{ileri:[rep(3,R())]},p:[call('ileri'),D(),call('ileri'),D()]},
+ {c:1,g:5,n:'Tırmanış',note:'Döngünün içinde blok çağrısı var.',m:map('........','........','........','........','........','S.......'),defs:{'çıkış':[U(),R()]},p:[rep(2,call('çıkış'),call('çıkış'),D())]},
+ {c:1,g:5,n:'Akıllı blok',note:'Bloğun içinde bir karar var. Her çağrıda kareye yeniden bakılır.',m:map('S.p.....','...p....','........','........','........','........'),defs:{bak:[iff(col('p'),[D()],[R()])]},p:[rep(6,call('bak'))]},
+ {c:1,g:6,n:'Git ve dön',note:'Blok kendini çağırıyor! Çağrıdan sonraki bloklar, iç çağrılar bitince sırayla çalışır.',m:map('........','........','........','........','S..g....','........'),defs:{'yürü':[iff(not(col('g')),[R(),call('yürü'),U()])]},p:[call('yürü')]},
+ {c:1,g:6,n:'Koyu yol',note:'Orijinal oyundan: her koyu karede blok kendini yeniden çağırır.',m:map('gbd......','..b......','gbpbd....','....b....','gbdbpbdbd'),s:[8,4],defs:{yol:[L(),L(),iff(col('p'),[call('atlatma')]),iff(col('d'),[call('yol')])],atlatma:[U(),U()]},p:[call('yol')]},
+ {c:1,g:6,n:'Tırman ve dön',note:'Önce bütün yukarı adımlar, sonra bütün sağa adımlar gelir. Neden?',m:map('........','.y......','........','........','........','.S......'),defs:{'tırman':[iff(not(col('y')),[U(),call('tırman'),R()])]},p:[call('tırman')]},
+ {c:1,g:6,n:'Ayna',note:'Kaç kez sağa gittiysen o kadar aşağı inersin.',m:map('S..g....','........','........','........','........','........'),defs:{ayna:[iff(not(col('g')),[R(),call('ayna'),D()])]},p:[call('ayna'),L()]},
+ {c:1,g:6,n:'Kat kat',note:'Çağrıdan sonra blok yok. Robot yeşile kadar merdiven çıkar.',m:map('........','....g...','........','........','........','S.......'),defs:{merdiven:[iff(not(col('g')),[R(),U(),call('merdiven')])]},p:[call('merdiven')]},
+ {c:1,g:7,n:'Son görev',note:'Hepsi bir arada: döngü, koşul ve kendi bloğun.',m:map('........','........','........','S.b..b.g','........','........'),defs:{'kaçış':[U(),R(),R(),D()]},p:[until(col('g'),iff(col('b'),[call('kaçış')],[R()]))]},
+ {c:1,g:7,n:'Final',note:'Blok içinde döngü, döngü içinde karar, karar içinde blok.',m:map('..........','..........','S.p...p..g','..........','..........','..........'),defs:{tara:[until(col('g'),iff(col('p'),[call('kaç')],[R()]))],'kaç':[D(),R(),R(),U()]},p:[call('tara')]},
+ {c:2,g:8,n:'Sayaç',note:'Turuncu blok bir değişken oluşturur. “a kez tekrarla” döngüsü a\'nın o anki değeri kadar döner.',m:map('........','........','.S......','........','........','........'),p:[set('a',3),rep(vr('a'),R())]},
+ {c:2,g:8,n:'Değiştir',note:'“değiştir” bloğu değişkene ekleme yapar. 2\'ye 2 eklenince ne olur?',m:map('S.......','........','........','........','........','........'),p:[set('a',2),rep(vr('a'),R()),chg('a',2),rep(vr('a'),D())]},
+ {c:2,g:8,n:'Büyüyen adım',note:'Her turun sonunda a bir artıyor, yani adımlar uzuyor.',m:map('S.......','........','........','........','........','........'),p:[set('a',1),rep(3,rep(vr('a'),R()),D(),chg('a',1))]},
+ {c:2,g:8,n:'Sıfıra kadar',note:'a sıfır olana kadar döngü sürer. Her turda a bir azalıyor.',m:map('........','........','........','........','........','..S.....'),p:[set('a',4),until(eq(vr('a'),0),U(),chg('a',-1)),R()]},
+ {c:2,g:8,n:'Eşik',note:'Karşılaştırma bloğu: a 3\'ten büyük olunca yön değişir.',m:map('........','S.......','........','........','........','........'),p:[set('a',0),rep(6,chg('a',1),iff(gt(vr('a'),3),[D()],[R()]))]},
+ {c:2,g:8,n:'Renk sayacı',note:'Robot mavi karelere bastıkça a artar. Sonunda a kadar yukarı çıkar.',m:map('........','........','........','........','S.b.b.g.','........'),p:[set('a',0),until(col('g'),R(),iff(col('b'),[chg('a',1)])),rep(vr('a'),U())]},
+ {c:2,g:8,n:'İki değişken',note:'a satır sayısını, b adım sayısını tutuyor.',m:map('........','S.......','........','........','........','........'),p:[set('a',2),set('b',3),rep(vr('a'),rep(vr('b'),R()),D()),rep(vr('b'),U())]},
+ {c:2,g:8,n:'Değişkenli blok',note:'Blok her çağrıldığında a\'yı bir azaltıyor. Bir sonraki çağrıda adım kısalır.',m:map('........','........','........','........','........','S.......'),defs:{basamak:[rep(vr('a'),R()),U(),chg('a',-1)]},p:[set('a',3),call('basamak'),call('basamak'),call('basamak')]},
+ {c:2,g:8,n:'Ve',note:'İki koşul da doğruysa “ve” doğrudur: a hem 2\'den büyük hem 6\'dan küçük olmalı.',m:map('S.......','........','........','........','........','........'),p:[set('a',0),rep(7,chg('a',1),iff(and(gt(vr('a'),2),lt(vr('a'),6)),[D()],[R()]))]},
+ {c:2,g:8,n:'Sayarak git',note:'Mavi kare a\'yı 2, diğerleri 1 artırır. a 4\'ü geçince dur, a kadar yukarı.',m:map('........','........','........','........','........','S.b.....'),p:[set('a',0),until(gt(vr('a'),4),R(),iff(col('b'),[chg('a',2)],[chg('a',1)])),rep(vr('a'),U())]},
+ {c:2,g:8,n:'Yeşili say',note:'Yeşile kadar aşağı inerken adımları say. Sonra sayının iki katı kadar sağa.',m:map('.S........','..........','..........','..........','.g........','..........'),p:[set('a',0),until(col('g'),D(),chg('a',1)),rep(mul(vr('a'),2),R())]},
+ {c:2,g:8,n:'Ve koşulu',note:'Döngü ancak sarı karede VE a 1\'den büyükken durur. İlk sarıda durmaz!',m:map('........','S.y.....','..y.y...','....y...','........','........'),p:[set('a',0),until(and(col('y'),gt(vr('a'),1)),R(),iff(col('y'),[chg('a',1),D()]))]},
+ {c:2,g:8,n:'Adım bloğu',note:'Blok her çağrıda a kadar sağa gidiyor ve a\'yı büyütüyor.',m:map('S.......','........','........','........','........','........'),defs:{'adım':[rep(vr('a'),R()),D(),chg('a',1)]},p:[set('a',1),call('adım'),call('adım'),call('adım')]},
+ {c:2,g:8,n:'Karar bloğu',note:'Blok a\'ya bakıp karar veriyor: a 2\'den büyükse yukarı ve sıfırla, değilse sağa ve artır.',m:map('........','........','........','........','........','S.......'),defs:{bak:[iff(gt(vr('a'),2),[U(),set('a',0)],[R(),chg('a',1)])]},p:[set('a',0),rep(8,call('bak'))]},
+ {c:2,g:8,n:'Git gel',note:'ileri bloğu adımları sayar (pembe 2 sayar), geri bloğu sayılan kadar geri götürür.',m:map('.Sp.....','........','........','........','........','........'),defs:{ileri:[R(),iff(col('p'),[chg('a',2)],[chg('a',1)])],geri:[rep(vr('a'),L()),set('a',0),D()]},p:[set('a',0),rep(2,call('ileri'),call('ileri'),call('ileri'),call('geri'))]},
+ {c:2,g:7,n:'Sayan robot',note:'Blok pembeye kadar yürürken adımlarını sayıyor. Sonra o kadar aşağı iniyor.',m:map('S...p...','........','........','........','........','........'),defs:{ilerle:[until(col('p'),R(),chg('a',1))]},p:[set('a',0),call('ilerle'),rep(vr('a'),D())]},
+ {c:2,g:7,n:'Sarı hızlandırır',note:'Sarı kareye basmak adımı uzatır. Dikkat: robot kenardan geçebilir.',m:map('Sy......','...y....','........','........','........','........'),p:[set('a',1),rep(4,rep(vr('a'),R()),iff(col('y'),[chg('a',1)]),D())]},
+ {c:2,g:7,n:'Merdiven ve dönüş',note:'Blok kendini çağırıyor ve her seferinde a azalıyor. a sıfır olunca geri dönüş başlar.',m:map('........','........','........','........','S.......','........'),defs:{merdiven:[iff(gt(vr('a'),0),[R(),U(),chg('a',-1),call('merdiven'),D()])]},p:[set('a',3),call('merdiven')]},
+ {c:2,g:7,n:'Topla ve dön',note:'Mavi karelerde yukarı çıkılır ve sayılır. Yeşilden sonra sayılan kadar sola gidilir.',m:map('........','........','.....g..','...b....','S.b.....','........'),defs:{'zıpla':[iff(col('b'),[U(),chg('a',1)],[R()])]},p:[set('a',0),until(col('g'),call('zıpla')),rep(vr('a'),L())]},
+ {c:2,g:7,n:'Ya da',note:'“veya”: iki koşuldan biri doğruysa yeter.',m:map('S.p.....','..y.....','.....g..','........','........','........'),p:[until(col('g'),iff(or(col('p'),col('y')),[D()],[R()]))]},
+ {c:2,g:7,n:'Fibonacci merdiveni',note:'Her basamak önceki iki basamağın toplamı kadar uzun: 1, 1, 2, 3...',m:map('S.......','........','........','........','........','........'),p:[set('a',1),set('b',1),rep(4,rep(vr('a'),R()),D(),set('c',add(vr('a'),vr('b'))),set('a',vr('b')),set('b',vr('c')))]},
+ {c:2,g:7,n:'Pembe say',note:'Kendini çağıran blok pembe kareleri sayıyor. Sayım bitince a kadar yukarı.',m:map('........','........','........','........','........','S.p.p.g.'),defs:{ara:[iff(not(col('g')),[R(),iff(col('p'),[chg('a',1)]),call('ara')])]},p:[set('a',0),call('ara'),rep(vr('a'),U())]},
+ {c:2,g:7,n:'Büyüyen kareler',note:'Her turda kare bir büyüyor ve robot başladığı yere dönüyor.',m:map('........','.S......','........','........','........','........'),defs:{kare:[rep(vr('a'),R()),rep(vr('a'),D()),rep(vr('a'),L()),rep(vr('a'),U())]},p:[set('a',1),rep(3,call('kare'),chg('a',1))]},
+ {c:2,g:7,n:'Büyük final',note:'Renk, değişken, karşılaştırma ve kendi bloğun bir arada.',m:map('........','S.y..y..','........','........','.....g..','........'),defs:{'adım':[iff(col('y'),[chg('a',1)]),iff(gt(vr('a'),1),[D()],[R()])]},p:[set('a',0),until(col('g'),call('adım'))]},
+ {c:2,g:9,n:'Tek mi çift mi',note:'a mod 2 kalanı verir: çift sayılarda 0, tek sayılarda 1. Çiftse aşağı, tekse sağa.',m:map('S.......','........','........','........','........','........'),p:[set('a',0),rep(8,chg('a',1),iff(eq(mod(vr('a'),2),0),[D()],[R()]))]},
+ {c:2,g:9,n:'Üçte bir',note:'mod, bölmeden kalanı verir. a 3\'e tam bölündüğü turlarda (3, 6, 9) bir adım aşağı, diğer turlarda sağa gidilir. Koşula her turda yeniden bakılır.',m:map('S.......','........','........','........','........','........'),p:[set('a',0),rep(10,chg('a',1),iff(eq(mod(vr('a'),3),0),[D()],[R()]))]},
+ {c:2,g:9,n:'Çarpım merdiveni',note:'a her turda ikiye katlanıyor: 1, 2, 4...',m:map('S.......','........','........','........','........','........'),p:[set('a',1),rep(3,rep(vr('a'),R()),D(),set('a',mul(vr('a'),2)))]},
+ {c:2,g:9,n:'Rakam yürüyüşü',note:'n mod 10 sayının son rakamını verir. O rakam kadar sağa, sonra aşağı; son rakam silinir.',m:map('S.........','..........','..........','..........','..........','..........'),p:[set('n',312),until(eq(vr('n'),0),set('d',mod(vr('n'),10)),rep(vr('d'),R()),D(),set('n',dvd(sub(vr('n'),vr('d')),10)))]},
+ {c:2,g:9,n:'Asal adımlar',note:'2\'den 9\'a kadar her sayı için: asalsa yukarı, değilse sağa. Bölen arayan iç döngüye dikkat.',m:map('........','........','........','........','........','S.......'),p:[set('a',2),rep(8,set('d',2),until(or(gt(mul(vr('d'),vr('d')),vr('a')),eq(mod(vr('a'),vr('d')),0)),chg('d',1)),iff(gt(mul(vr('d'),vr('d')),vr('a')),[U()],[R()]),chg('a',1))]},
+ {c:2,g:9,n:'EBOB',note:'Büyük olandan küçüğü çıkar; ikisi eşit olunca EBOB bulunur. Sonra EBOB kadar yukarı.',m:map('........','........','........','.S......','........','........'),p:[set('a',26),set('b',10),until(eq(vr('a'),vr('b')),iff(gt(vr('a'),vr('b')),[set('a',sub(vr('a'),vr('b'))),R()],[set('b',sub(vr('b'),vr('a'))),D()])),rep(vr('a'),U())]},
+ {c:3,g:9,n:'Sıfıra dikkat',note:'Rakam yürüyüşünün zoru: 0 rakamında hiç sağa gidilmez ama aşağı yine gidilir.',m:map('S.........','..........','..........','..........','..........','..........','..........','..........'),p:[set('n',2031),until(eq(vr('n'),0),set('d',mod(vr('n'),10)),rep(vr('d'),R()),D(),set('n',dvd(sub(vr('n'),vr('d')),10)))]},
+ {c:3,g:9,n:'Kare sayılar',note:'İç döngü k × k sayısını a\'ya yetiştiriyor. a bir kare sayıysa (1, 4, 9) yukarı, değilse sağa.',m:map('..........','..........','..........','..........','..........','S.........'),p:[set('a',0),rep(10,chg('a',1),set('k',1),until(gt(mul(vr('k'),vr('k')),sub(vr('a'),1)),chg('k',1)),iff(eq(mul(vr('k'),vr('k')),vr('a')),[U()],[R()]))]},
+ {c:3,g:9,n:'Bölünebilme',note:'6\'ya bölünen aşağı, yalnız 2\'ye bölünen sağa, yalnız 3\'e bölünen yukarı. Hiçbiri değilse o turda hareket yok!',m:map('........','........','S.......','........','........','........'),p:[set('a',0),rep(12,chg('a',1),iff(and(eq(mod(vr('a'),2),0),eq(mod(vr('a'),3),0)),[D()],[iff(eq(mod(vr('a'),2),0),[R()],[iff(eq(mod(vr('a'),3),0),[U()])])]))]},
+ {c:3,g:9,n:'Collatz',note:'Çiftse ikiye böl ve sağa, tekse 3 ile çarpıp 1 ekle ve yukarı. a 1 olunca dur.',m:map('............','............','............','............','............','............','............','S...........'),p:[set('a',7),until(eq(vr('a'),1),iff(eq(mod(vr('a'),2),0),[R(),set('a',dvd(vr('a'),2))],[U(),set('a',add(mul(vr('a'),3),1))]))]},
+ {c:3,g:9,n:'İkili sayı',note:'Her sayıyı ikilik tabanda yaz: 1 ise sağa, 0 ise yukarı. Her sayıdan sonra aşağı.',m:map('S.........','..........','..........','..........','..........','..........','..........','..........'),p:[set('a',0),rep(6,chg('a',1),set('b',vr('a')),until(eq(vr('b'),0),iff(eq(mod(vr('b'),2),1),[R()],[U()]),set('b',dvd(sub(vr('b'),mod(vr('b'),2)),2))),D())]},
+ {c:3,g:9,n:'Kesirli dönüş',note:'Bölme ve çıkarma bir arada. a her turda yarıya iniyor, b\'den çıkarılıyor.',m:map('S...........','............','............','............','............','............'),p:[set('a',8),set('b',15),rep(4,rep(vr('a'),R()),D(),set('b',sub(vr('b'),vr('a'))),set('a',dvd(vr('a'),2))),rep(vr('b'),L())]},
+ {c:3,g:9,n:'Kenar ustası',note:'4×4 tahtada uzun adımlar: robot defalarca kenardan geçer. Yerini kalanla bul.',m:map('S...','....','....','....'),p:[set('a',2),rep(4,rep(vr('a'),R()),D(),chg('a',3))]},
+ {c:3,g:9,n:'İkiye katla',note:'Adım her turda ikiye katlanıyor ama tahta 5 kare: her 5 sağ adımda aynı sütuna dönülür.',m:map('S....','.....','.....','.....','.....'),p:[set('a',1),rep(4,rep(vr('a'),R()),D(),set('a',mul(vr('a'),2)))]},
+ {c:3,g:9,n:'Büyük sarmal',note:'Her iki yönde bir adım uzuyor. 42 adımlık bir sarmal.',m:map('..........','..........','..........','..........','....S.....','..........','..........','..........','..........','..........'),p:[set('a',1),rep(3,rep(vr('a'),R()),rep(vr('a'),D()),chg('a',1),rep(vr('a'),L()),rep(vr('a'),U()),chg('a',1))]},
+ {c:3,g:9,n:'Dönen yön',note:'d = a mod 4 hangi yöne gidileceğini seçiyor, a da adım sayısı.',m:map('..........','..........','..........','..........','....S.....','..........','..........','..........','..........','..........'),p:[set('a',0),rep(7,chg('a',1),set('d',mod(vr('a'),4)),iff(eq(vr('d'),1),[rep(vr('a'),R())],[iff(eq(vr('d'),2),[rep(vr('a'),D())],[iff(eq(vr('d'),3),[rep(vr('a'),L())],[rep(vr('a'),U())])])]))]},
+ {c:3,g:9,n:'İçe sarmal',note:'Sarmal dıştan içe kıvrılıyor: her iki yönde bir adım kısalıyor. a 1\'den küçük olunca dur.',m:map('........','.S......','........','........','........','........','........','........'),p:[set('a',5),until(lt(vr('a'),1),rep(vr('a'),R()),rep(vr('a'),D()),chg('a',-1),rep(vr('a'),L()),rep(vr('a'),U()),chg('a',-1))]},
+ {c:3,g:9,n:'Pembe zinciri',note:'“veya” ile iki durma koşulu: yeşil ya da a 3\'ü geçerse.',m:map('S.p.......','...p.p....','......p...','.......g..','..........','..........'),p:[set('a',0),until(or(col('g'),gt(vr('a'),3)),R(),iff(col('p'),[chg('a',1),D()]))]},
+ {c:3,g:9,n:'Hız ve fren',note:'h hızdır: her turda h kadar sağa. Mavi hızlandırıp aşağı, turuncu yavaşlatıp yukarı götürür.',m:map('............','............','Sb..........','...b....b...','......o....v','............','............','............'),p:[set('h',1),until(col('v'),rep(vr('h'),R()),iff(col('b'),[chg('h',1),D()],[iff(col('o'),[chg('h',-1),U()])]))]},
+ {c:3,g:9,n:'Gizli harita',note:'Kurallar bir bloğun içinde. Mavi a\'yı artırır ve yukarı götürür, sarı a kadar geri götürür.',m:map('............','............','............','............','.....y....g.','....b...b...','S.b.........','............'),defs:{'adım':[iff(col('b'),[chg('a',1),U(),R()],[iff(col('y'),[rep(vr('a'),L()),D(),rep(vr('a'),R()),R()],[R()])])]},p:[set('a',0),until(col('g'),call('adım'))]},
+ {c:3,g:9,n:'Gizli harita 2',note:'Kurallar bloğun içinde. Pembe yukarı çıkarıp sayar, sarı sayı kadar aşağı indirip sayacı sıfırlar.',m:map('............','............','.....y......','...p....y...','S.p...p..v..','............','............','............'),defs:{kural:[iff(col('p'),[U(),chg('a',1)],[iff(col('y'),[rep(vr('a'),D()),set('a',0),R()],[R()])])]},p:[set('a',0),until(col('v'),call('kural'))]},
+ {c:3,g:9,n:'Sayı labirenti',note:'Mavi a’yı ikiye katlar ve aşağı indirir, turuncu a’yı bir azaltır ve yukarı çıkarır. a kadar sağa, mora kadar.',m:map('.......o....','............','............','............','............','............','Sb..........','...b......v.'),p:[set('a',1),until(col('v'),rep(vr('a'),R()),iff(col('b'),[set('a',mul(vr('a'),2)),D()],[iff(col('o'),[chg('a',-1),U()])]))]},
+ {c:3,g:9,n:'Renkli labirent',note:'Pembe yukarı, sarı aşağı, turuncu sola götürür; gri karelerde sağa gidilir. Mora kadar.',m:map('...v......','..poooooo.','......y.p.','...p..y.p.','...p..y.p.','S..p..y.p.','........p.','..........'),p:[until(col('v'),iff(col('p'),[U()],[iff(col('y'),[D()],[iff(col('o'),[L()],[R()])])]))]},
+ {c:3,g:9,n:'Sayan labirent',note:'Labirentteki pembe kareleri say. Mora varınca o kadar aşağı in.',m:map('............','............','...........y','........p..y','......y.p..y','..p...y.p..v','S.p.....p...','............'),p:[set('a',0),until(col('v'),iff(col('p'),[U(),chg('a',1)],[iff(col('y'),[D()],[R()])])),rep(vr('a'),D())]},
+ {c:3,g:9,n:'Dört renk labirenti',note:'Pembe yukarı, sarı aşağı, turuncu sola götürür; gri karelerde sağa. Uzun bir yol, mora kadar.',m:map('............','........y...','..p.....y...','..p.......y.','..poo.....y.','....p.....y.','....p.....y.','....p.....y.','....p.....y.','S...p..vooo.'),p:[until(col('v'),iff(col('p'),[U()],[iff(col('y'),[D()],[iff(col('o'),[L()],[R()])])]))]},
+ {c:3,g:9,n:'Tek çift merdiven',note:'a büyüdükçe adım uzuyor; a tekse sağa, çiftse aşağı.',m:map('S.........','..........','..........','..........','..........','..........','..........','..........'),p:[set('a',0),rep(4,chg('a',1),rep(vr('a'),iff(eq(mod(vr('a'),2),0),[D()],[R()])))]},
+ {c:3,g:9,n:'Çarpım tablosu',note:'i × j çiftse aşağı, tekse sağa. Çarpım tablosunu kafanda hesapla!',m:map('S.....','......','......','......','......','......','......','......','......','......'),p:[set('i',1),rep(4,set('j',1),rep(3,iff(eq(mod(mul(vr('i'),vr('j')),2),0),[D()],[R()]),chg('j',1)),chg('i',1))]},
+ {c:3,g:9,n:'Rakam tek çift',note:'Sayının rakamları sağdan sola: çift rakam yukarı, tek rakam sağa. Sonra toplamın 5\'e bölümünden kalan kadar sağa.',m:map('..........','..........','..........','..........','..........','..........','..........','S.........'),p:[set('n',365142),set('s',0),until(eq(vr('n'),0),set('d',mod(vr('n'),10)),iff(eq(mod(vr('d'),2),0),[U()],[R()]),chg('s',vr('d')),set('n',dvd(sub(vr('n'),vr('d')),10))),rep(mod(vr('s'),5),R())]},
+ {c:3,g:9,n:'Kalanlı yürüyüş',note:'İki değişken yarışıyor: a 3\'er, b 1\'er artıyor. a, b\'yi geçince dur. Adım sayısı a mod 4.',m:map('S.........','..........','..........','..........','..........','..........','..........','..........'),p:[set('a',1),set('b',10),until(gt(vr('a'),vr('b')),rep(mod(vr('a'),4),R()),D(),chg('a',3),chg('b',1))]},
+ {c:3,g:9,n:'Usta labirenti',note:'Pembe yukarı ve a+1, sarı aşağı ve a−1, turuncu sola, gri sağa. Morda a 2\'den büyükse a kadar yukarı, değilse a kadar aşağı.',m:map('............','............','...........y','.........p.y','.........p.y','.....y...p.y','...p.y...p.y','...p.....p.y','S..p....vooo','............'),p:[set('a',3),until(col('v'),iff(col('p'),[U(),chg('a',1)],[iff(col('y'),[D(),chg('a',-1)],[iff(col('o'),[L()],[R()])])])),iff(gt(vr('a'),2),[rep(vr('a'),U())],[rep(vr('a'),D())])]},
+ {c:3,g:9,n:'Efsane final',note:'Labirent, sayaç ve mod bir arada: pembeleri say, mora varınca (sayı mod 4) kadar sola.',m:map('............','............','............','...........y','........p..y','......y.pyoo','..p...y.py..','..p...y.py..','S.p...y.py..','........p..v'),p:[set('a',0),until(col('v'),iff(col('p'),[U(),chg('a',1)],[iff(col('y'),[D()],[iff(col('o'),[L()],[R()])])])),rep(mod(vr('a'),4),L())]},
+ {c:4,g:10,n:'Tek ve çift',note:'İki blok sırayla birbirini çağırıyor, n her seferinde azalıyor.',m:map('S.........','..........','..........','..........','..........','..........'),defs:{tek:fn(['n'],iff(gt(arg('n'),0),[R(),call('çift',sub(arg('n'),1))])),'çift':fn(['n'],iff(gt(arg('n'),0),[D(),R(),call('tek',sub(arg('n'),1)),U()]))},p:[call('tek',5)]},
+ {c:4,g:10,n:'Ping pong',note:'İki blok birbirini çağırıyor. Her çağrı bitince geri dönüş adımları sırayla çalışır.',m:map('S.......','........','........','........','........','........'),defs:{ping:[iff(gt(vr('a'),0),[R(),chg('a',-1),call('pong'),L()])],pong:[iff(gt(vr('a'),0),[D(),chg('a',-1),call('ping'),U()])]},p:[set('a',6),call('ping')]},
+ {c:4,g:10,n:'Kat sayısı',note:'Pembe “n” bir parametre: her çağrıda farklı bir sayı taşır. zz bloğu kendini n − 1 ile çağırıyor.',m:map('S...........','............','............','............','............','............'),defs:{zz:fn(['n'],iff(gt(arg('n'),0),[rep(arg('n'),R()),D(),call('zz',sub(arg('n'),1)),U()]))},p:[call('zz',4)]},
+ {c:4,g:10,n:'Merdiven (n)',note:'Çıkarken n kadar sağa, dönerken n kadar sola. Robot başladığı yere döner.',m:map('........','........','........','........','S.......','........'),defs:{merdiven:fn(['n'],iff(gt(arg('n'),0),[rep(arg('n'),R()),U(),call('merdiven',sub(arg('n'),1)),D(),rep(arg('n'),L())]))},p:[call('merdiven',3)]},
+ {c:4,g:10,n:'Basamak toplamı',note:'Global s her çağrıda n kadar büyüyor. Sonunda s kadar sola.',m:map('............','............','............','............','............','S...........'),defs:{top:fn(['n'],iff(gt(arg('n'),0),[R(),U(),chg('s',arg('n')),call('top',sub(arg('n'),1))]))},p:[set('s',0),call('top',4),rep(vr('s'),L())]},
+ {c:4,g:10,n:'Ağaç ve renk',note:'Dallanan blok her dalda rengi kontrol ediyor. Pembe dalda bir adım fazla.',m:map('Sp......','..p.....','.p......','........','........','........','........','........'),defs:{dal:fn(['n'],iff(gt(arg('n'),0),[R(),iff(col('p'),[D()]),call('dal',sub(arg('n'),1)),D(),call('dal',sub(arg('n'),2)),U(),L()]))},p:[call('dal',3)]},
+ {c:4,g:10,n:'Hanoi\'nin izi',note:'Blok kendini iki kez çağırıyor. Hanoi kulesi çözümüyle aynı düzen.',m:map('..........','..........','..........','..........','..........','S.........'),defs:{h:fn(['n'],iff(gt(arg('n'),0),[U(),call('h',sub(arg('n'),1)),R(),call('h',sub(arg('n'),1)),D()]))},p:[call('h',3)]},
+ {c:4,g:10,n:'Fibonacci ağacı',note:'fib bloğu kendini n − 1 ve n − 2 ile çağırıyor. Kaç kez sağa gidilecek?',m:map('S.........','..........','..........','..........','..........','..........'),defs:{fib:fn(['n'],iff(lt(arg('n'),2),[R()],[call('fib',sub(arg('n'),1)),D(),call('fib',sub(arg('n'),2)),U()]))},p:[call('fib',5)]},
+ {c:4,g:10,n:'Ağaç',note:'dal bloğu kendini İKİ kez çağırıyor. Her dal iki dala ayrılır.',m:map('S.....','......','......','......','......','......'),defs:{dal:fn(['n'],iff(gt(arg('n'),0),[R(),call('dal',sub(arg('n'),1)),D(),call('dal',sub(arg('n'),1)),U(),L()]))},p:[call('dal',3)]},
+ {c:4,g:10,n:'Üçlü dallanma',note:'Blok kendini ÜÇ kez çağırıyor. İpucu: t(1) küçük bir kare çizer ve başladığı yere döner.',m:map('......','......','......','......','.S....','......'),defs:{t:fn(['n'],iff(gt(arg('n'),0),[R(),call('t',sub(arg('n'),1)),U(),call('t',sub(arg('n'),1)),L(),call('t',sub(arg('n'),1)),D()]))},p:[call('t',3)]}
 ];
 const DIR={R:[1,0],L:[-1,0],U:[0,-1],D:[0,1]};
 function prep(lv){let k=0;const w=a=>a.forEach(n=>{n.id='b'+(k++);if(n.b)w(n.b);if(n.e)w(n.e)});w(lv.p);for(const f in lv.defs||{}){const d=lv.defs[f];if(Array.isArray(d))lv.defs[f]={p:[],b:d};w(lv.defs[f].b)}
@@ -328,7 +435,7 @@ function run(lv){let x=lv.start.x,y=lv.start.y,steps=0;const out=[];const defs=l
   else if(n.t==='call'){const d=defs[n.f],fr={};d.p.forEach((p,i)=>fr[p]=val(n.a[i]));F.push(fr);ex(d.b,dp+1);F.pop()}}};
  ex(lv.p,0);return out}
 LEVELS.forEach(prep);
-globalThis.KI={LEVELS,G,run};
+globalThis.KI={LEVELS,G,run,dsl:{R,L,U,D,rep,until,iff,call,col,not,set,chg,vr,gt,lt,eq,and,or,add,sub,mul,dvd,mod,arg,fn}};
 }
 </script>
 
@@ -336,7 +443,7 @@ globalThis.KI={LEVELS,G,run};
 {
 const {LEVELS,G,run}=KI;
 const $=id=>document.getElementById(id);
-const GC=['#4c97ff','#ffab19','#cf8b17','#5cb1d6','#59c059','#ff6680','#e2486a','#9966ff','#ff8c1a','#d6336c'];
+const GC=['#4c97ff','#ffab19','#cf8b17','#5cb1d6','#59c059','#ff6680','#e2486a','#9966ff','#ff8c1a','#d6336c','#1fae6a'];
 const NM={o:'turuncu',p:'pembe',g:'yeşil',b:'mavi',y:'sarı',v:'mor',d:'koyu'},SF={o:'mu',p:'mi',g:'mi',b:'mi',y:'mı',v:'mu',d:'mu'},CV={o:'--o',p:'--p',g:'--g',b:'--b',y:'--y',v:'--v',d:'--dk'};
 const MV={R:'sağa git',L:'sola git',U:'yukarı git',D:'aşağı git'},ROT={R:90,D:180,L:270,U:0};
 const arw=d=>`<svg width="18" height="18" viewBox="0 0 24 24" style="transform:rotate(${ROT[d]}deg)"><path d="M12 3l8 9h-5v8H9v-8H4z" fill="#fff"/></svg>`;
@@ -358,62 +465,214 @@ function blk(n){
 }
 const BOT='<svg viewBox="0 0 40 40"><rect x="5" y="34" width="30" height="3" rx="1.5" fill="#0003"/><rect x="5" y="4" width="30" height="30" rx="5" fill="#fff" stroke="#2a2d3a" stroke-width="2.5"/><rect x="9" y="23" width="4" height="3" rx="1.5" fill="#ff8fab"/><rect x="27" y="23" width="4" height="3" rx="1.5" fill="#ff8fab"/><rect x="11" y="12" width="7" height="8" rx="1.5" fill="#2a2d3a"/><rect x="22" y="12" width="7" height="8" rx="1.5" fill="#2a2d3a"/><g class="pp"><rect x="13" y="14.5" width="3" height="3" fill="#fff"/><rect x="24" y="14.5" width="3" height="3" fill="#fff"/></g><rect x="16" y="25" width="8" height="2.5" rx="1.2" fill="#2a2d3a"/></svg>';
 
-let S={i:0,done:{}};
-let lv,exp,step,pos,dir,miss,watching=false,watched=false,busy=false,timer;
-try{const s=JSON.parse(localStorage.getItem('kodizleyen')||'null');if(s&&s.done)S=s}catch(e){}
-const save=()=>{try{localStorage.setItem('kodizleyen',JSON.stringify(S))}catch(e){}};
+const {R,L,U,D,rep,until,iff,call,col,not,set,chg,vr,gt,eq,mod,arg,sub,fn}=KI.dsl;
+const CH=[
+ {n:'Çırak',band:'#ffab19',ink:'#2b1a00',topics:'Sıralı komutlar, tekrarla, iç içe döngü, eğer / değilse / değil',
+  ex:[R(),rep(3,R()),iff(col('p'),[U()],[D()])],
+  tips:['Kod yukarıdan aşağıya, sırayla okunur.','“tekrarla” içindeki blokları verilen sayı kadar çalıştırır.','“eğer”, karakterin o an durduğu karenin rengine bakar.','Kenardan çıkan karakter karşı kenardan girer.'],
+  end:'Çıraklık zamanın bitti!',next:'Kaşifliğe geçiş yapılıyor…'},
+ {n:'Kaşif',band:'#21c1b8',ink:'#03302d',topics:'Zor iç içe döngüler, eğer + döngü, olana kadar, kendi bloğun, kendini çağıran blok',
+  ex:[until(col('g'),R()),call('zıpla')],defs:{'zıpla':[U(),R(),D()]},
+  tips:['“olana kadar tekrarla” her turdan önce koşula bakar.','Pembe “tanımla” bloğu yeni bir komut yapar; adı geçtiği yerde içi çalışır.','Çağrı bitince program kaldığı yerden devam eder.'],
+  end:'Kaşifliğin tamamlandı!',next:'Ustalığa geçiş yapılıyor…'},
+ {n:'Usta',band:'#8f5cf7',ink:'#ffffff',topics:'Değişkenler, karşılaştırma, ve / veya, toplama, çarpma, mod',
+  ex:[set('a',0),rep(3,chg('a',1),iff(gt(vr('a'),2),[U()],[R()]))],
+  tips:['Değişken bir sayı saklar; turuncu kutucuklar değerini gösterir.','“yap” değeri koyar, “değiştir” ekler.','mod, bölmeden kalanı verir: 7 mod 3 = 1.'],
+  end:'Ustalık artık senin!',next:'Efsaneliğe geçiş yapılıyor…'},
+ {n:'Efsane',band:'#b3123d',ink:'#ffffff',topics:'Karışık döngüler, matematik, zor olana kadar, büyük labirentler',
+  ex:[iff(eq(mod(vr('a'),2),0),[D()],[R()])],
+  tips:['Yeni blok yok: zorluk, hepsinin birlikte kullanılmasından geliyor.','Kâğıt kalem kullanmak serbest!','Takılırsan değişken kutucuklarına bak.'],
+  end:'Sen artık bir Efsanesin!',next:'Bonus bölüm açıldı: Dallanan Yollar'},
+ {n:'Dallanan Yollar',band:'#1fae6a',ink:'#ffffff',bonus:1,topics:'Parametreli bloklar, birbirini çağıran bloklar, dallanan özyineleme',
+  ex:[call('dal',3)],defs:{dal:fn(['n'],iff(gt(arg('n'),0),[R(),call('dal',sub(arg('n'),1)),D()]))},
+  tips:['Pembe n bir parametre: her çağrı kendi n değerini taşır.','Blok kendini iki kez çağırırsa yol dallanır.','Her çağrı bitince, onu çağıran blok kaldığı satırdan devam eder.'],
+  end:'Dallanan Yolların da ustası oldun!',next:''}];
+const CL=CH.map((_,c)=>LEVELS.map((l,i)=>i).filter(i=>LEVELS[i].c===c));
+const TH='cab5655def57e4fa09a9111f2c24e6ab425adadae720e85740241224fa2bc0d5';
+function sha256(str){const H=[],K=[];let p=2,n=0;const fr=x=>(x-Math.floor(x))*4294967296|0;
+ while(n<64){let ok=1;for(let d=2;d*d<=p;d++)if(p%d===0){ok=0;break}if(ok){if(n<8)H[n]=fr(Math.pow(p,1/2));K[n]=fr(Math.pow(p,1/3));n++}p++}
+ const by=[...new TextEncoder().encode(str)],bl=by.length*8;by.push(128);while(by.length%64!==56)by.push(0);
+ for(let i=7;i>=0;i--)by.push(i>3?0:(bl>>>(i*8))&255);
+ const w=new Array(64),r=(x,k)=>(x>>>k)|(x<<(32-k));
+ for(let i=0;i<by.length;i+=64){for(let j=0;j<16;j++)w[j]=(by[i+4*j]<<24)|(by[i+4*j+1]<<16)|(by[i+4*j+2]<<8)|by[i+4*j+3];
+  for(let j=16;j<64;j++){const s0=r(w[j-15],7)^r(w[j-15],18)^(w[j-15]>>>3),s1=r(w[j-2],17)^r(w[j-2],19)^(w[j-2]>>>10);w[j]=(w[j-16]+s0+w[j-7]+s1)|0}
+  let [a,b,c,d,e,f,g,h]=H;
+  for(let j=0;j<64;j++){const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[j]+w[j])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b)^(a&c)^(b&c)))|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0}
+  [a,b,c,d,e,f,g,h].forEach((v,k)=>H[k]=(H[k]+v)|0)}
+ return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
+const code=c=>sha256('kodizleyen-basla-'+c).slice(0,8);
 
-function nav(){let h='',g=-1;LEVELS.forEach((l,i)=>{if(l.g!==g&&g>=0)h+='<span class="sep"></span>';g=l.g;const d=S.done[i];
- h+=`<button data-i="${i}" class="${i===S.i?'cur':''} ${d?'ok':''}" data-s="${d?'★'.repeat(d):''}" aria-label="Seviye ${i+1}${d?', tamamlandı':''}">${i+1}</button>`});
+let S={v:2,ch:0,pos:[0,0,0,0,0],done:{},unl:0,name:'',seen:{}};
+let teacher=false,view='menu';
+try{const s=JSON.parse(localStorage.getItem('kodizleyen2')||'null');if(s&&s.v===2)S={...S,...s}}catch(e){}
+try{teacher=sessionStorage.getItem('kiT')==='1'}catch(e){}
+const save=()=>{try{localStorage.setItem('kodizleyen2',JSON.stringify(S))}catch(e){}};
+let lv,li,exp,step,pos,dir,miss,watching=false,watched=false,busy=false,timer;
+
+const isOpen=c=>teacher||c<=S.unl;
+const lname=i=>LEVELS[i].n;
+const chDone=c=>CL[c].filter(i=>S.done[lname(i)]).length;
+const chStars=c=>CL[c].reduce((t,i)=>t+(S.done[lname(i)]||0),0);
+function theme(c){const r=document.documentElement.style;r.setProperty('--band',CH[c].band);r.setProperty('--bandink',CH[c].ink);document.body.dataset.ch=c}
+function badge(c,sz=54){const k=CH[c];return `<svg class="badge" width="${sz}" height="${sz}" viewBox="0 0 54 54" aria-hidden="true"><path d="M14 34 8 52l9-4 5 6 5-14zM40 34l6 18-9-4-5 6-5-14z" fill="${k.ink}" opacity=".55"/><circle cx="27" cy="23" r="20" fill="#fff" stroke="${k.ink}" stroke-width="3"/><circle cx="27" cy="23" r="14" fill="${k.band}"/><text x="27" y="29" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="16" fill="${k.ink}">${c===4?'★':c+1}</text></svg>`}
+
+/* ---------- menu ---------- */
+function showMenu(){clearTimeout(timer);watching=false;view='menu';document.body.classList.add('inmenu');theme(Math.min(S.ch,4));
+ $('hch').textContent='';$('menuBtn').hidden=true;$('hsub').hidden=false;
+ $('cards').innerHTML=CH.map((k,c)=>{const open=isOpen(c),n=CL[c].length,d=chDone(c),st=chStars(c);
+  const lockTxt=c===4?'Dört bölümü bitirince açılır':`${CH[c-1]?.n} finalini bitirince açılır`;
+  return `<article class="card ${open?'':'lock'} ${k.bonus?'bonus':''}" style="--cb:${k.band};--ci:${k.ink}">
+   <div class="cb">${badge(c)}<div><small>${k.bonus?'Bonus bölüm':(c+1)+'. bölüm'}</small><b>${k.n}</b></div></div>
+   <div class="cbody"><p class="tp">${k.topics}</p>
+    <div class="pbar"><i style="width:${(d/n*100).toFixed(1)}%"></i></div>
+    <div class="meta"><span>${d} / ${n} seviye</span><span class="st">★ ${st} / ${n*3}</span></div>
+    <div class="acts">${open?`<button class="go" data-go="${c}">${d?'Devam et':'Başla'}</button>${d?`<button class="rs" data-rs="${c}">Sıfırla</button>`:''}`:`<button class="go" data-lk="${c}" aria-disabled="true">Kilitli · ${lockTxt}</button>`}</div>
+   </div></article>`}).join('');
+ setHash('')}
+$('cards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go)openCh(+b.dataset.go);else if(b.dataset.rs)askReset(+b.dataset.rs);else if(b.dataset.lk)lockedMsg(+b.dataset.lk)});
+function setHash(h){try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}}
+
+/* ---------- modal ---------- */
+function modal(html,onOpen){$('mcard').innerHTML=html;$('modal').hidden=false;onOpen&&onOpen($('mcard'));$('mcard').querySelector('[autofocus],input,button')?.focus()}
+function closeModal(){$('modal').hidden=true;$('mcard').innerHTML=''}
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeModal()});
+const mhead=(t,s)=>`<div class="mh"><b>${t}</b>${s?`<span>${s}</span>`:''}</div>`;
+function lockedMsg(c){modal(mhead(`${CH[c].n} kilitli`,'')+`<div class="mb"><p>${c===4?'Bonus bölüm, dört bölümün hepsini bitirince açılır.':`Bu bölüm, <b>${CH[c-1].n}</b> bölümünün finalini bitirince açılır.`}</p><div class="mrow"><button class="btn pri" data-x>Tamam</button></div></div>`,m=>m.querySelector('[data-x]').onclick=closeModal)}
+function askReset(c){modal(mhead(`${CH[c].n} sıfırlansın mı?`,'')+`<div class="mb"><p>Bu bölümdeki ${chDone(c)} seviyenin yıldızları silinir ve bölüm baştan başlar. Diğer bölümler ve kilitler değişmez.</p><div class="mrow"><button class="btn" data-x>Vazgeç</button><button class="btn pri" data-ok>Sıfırla</button></div></div>`,m=>{
+ m.querySelector('[data-x]').onclick=closeModal;m.querySelector('[data-ok]').onclick=()=>{CL[c].forEach(i=>delete S.done[lname(i)]);S.pos[c]=0;save();closeModal();showMenu()}})}
+
+/* ---------- intro ---------- */
+function scriptHTML(p,defs){let c=`<div class="scripts"><div class="script"><div class="blk ev hat">${FLAG} tıklandığında</div>${stk(p)}</div>`;
+ for(const f in defs||{}){const d=Array.isArray(defs[f])?{p:[],b:defs[f]}:defs[f];c+=`<div class="script"><div class="blk my hat def">tanımla <span>${esc(f)}</span>${d.p.map(x=>`<span class="rp arr">${esc(x)}</span>`).join('')}</div>${stk(d.b)}</div>`}
+ return c+'</div>'}
+function intro(c){const k=CH[c];modal(mhead(`${k.n}`,`${CL[c].length} seviye · ${k.topics}`)+`<div class="mb"><p><b>Bu bölümde öğreneceğin bloklar</b></p><div class="ex">${scriptHTML(k.ex,k.defs)}</div><ul>${k.tips.map(t=>`<li>${t}</li>`).join('')}</ul><div class="mrow"><button class="btn pri" data-x autofocus>Başlayalım</button></div></div>`,m=>m.querySelector('[data-x]').onclick=closeModal)}
+
+/* ---------- chapter & levels ---------- */
+function openCh(c,k){if(!isOpen(c)){showMenu();lockedMsg(c);return}
+ S.ch=c;view='game';document.body.classList.remove('inmenu');theme(c);$('menuBtn').hidden=false;$('hsub').hidden=true;$('hch').textContent=CH[c].n;
+ load(k??Math.min(S.pos[c]||0,CL[c].length-1));setHash('bolum-'+(c+1));
+ if(!S.seen[c]){S.seen[c]=1;save();intro(c)}}
+function nav(){const ids=CL[S.ch];let h='',g=-1;ids.forEach((i,k)=>{const l=LEVELS[i];if(l.g!==g&&g>=0)h+='<span class="sep"></span>';g=l.g;const d=S.done[l.n];
+ h+=`<button data-k="${k}" class="${k===li?'cur':''} ${d?'ok':''}" data-s="${d?'★'.repeat(d):''}" aria-label="${CH[S.ch].n} ${k+1}${d?', tamamlandı':''}">${k+1}</button>`});
  $('lv').innerHTML=h;$('lv').querySelector('.cur')?.scrollIntoView({block:'nearest',inline:'center'})}
 
-function load(i){S.i=i;lv=LEVELS[i];exp=run(lv);miss=0;watched=false;clearTimeout(timer);watching=false;
- $('tag').textContent=`Seviye ${i+1} · ${G[lv.g]}`;$('tag').style.setProperty('--k',GC[lv.g]);
+function load(k){li=k;S.pos[S.ch]=k;lv=LEVELS[CL[S.ch][k]];exp=run(lv);miss=0;watched=false;clearTimeout(timer);watching=false;
+ $('tag').textContent=`${CH[S.ch].n} ${k+1} · ${G[lv.g]}`;$('tag').style.setProperty('--k',GC[lv.g]);
  $('ttl').textContent=lv.n;$('note').textContent=lv.note;
- let c=`<div class="script"><div class="blk ev hat">${FLAG} tıklandığında</div>${stk(lv.p)}</div>`;
- for(const f in lv.defs||{}){const d=lv.defs[f];c+=`<div class="script"><div class="blk my hat def">tanımla <span>${esc(f)}</span>${d.p.map(p=>`<span class="rp arr">${esc(p)}</span>`).join('')}</div>${stk(d.b)}</div>`}
- $('code').innerHTML=c;
+ $('code').innerHTML=scriptHTML(lv.p,lv.defs).replace(/^<div class="scripts">|<\/div>$/g,'');
  const mt=$('mat');mt.style.setProperty('--cols',lv.cols);mt.style.setProperty('--rows',lv.rows);
- let h='';for(let y=0;y<lv.rows;y++)for(let x=0;x<lv.cols;x++){const k=lv.cells[x+','+y];h+=`<div class="cell ${k||''} ${lv.start.x===x&&lv.start.y===y?'s':''}" data-c="${x},${y}"></div>`}
+ let h='';for(let y=0;y<lv.rows;y++)for(let x=0;x<lv.cols;x++){const q=lv.cells[x+','+y];h+=`<div class="cell ${q||''} ${lv.start.x===x&&lv.start.y===y?'s':''}" data-c="${x},${y}"></div>`}
  mt.parentElement.style.setProperty('--ar',(lv.cols/lv.rows).toFixed(3));mt.innerHTML=h+`<div class="bot" id="bot">${BOT}</div>`;
- $('watch').hidden=true;$('err').textContent='';nav();save();reset();$('msg').textContent='Hazır olunca ilk ok tuşuna bas.'}
+ $('watch').hidden=!teacher;$('err').textContent='';nav();save();reset();$('msg').textContent='Hazır olunca ilk ok tuşuna bas.'}
 
 function place(){const b=$('bot');b.style.transform=`translate(calc(${pos.x}*100%),calc(${pos.y}*100%))`;const o={0:[0,-1.5],90:[1.5,0],180:[0,1.5],270:[-1.5,0]}[dir]||[0,0];b.querySelector('.pp').style.transform=`translate(${o[0]}px,${o[1]}px)`}
-function mark(id){document.querySelectorAll('.run').forEach(e=>e.classList.remove('run'));const el=id&&document.querySelector(`[data-id="${id}"]`);if(!el)return;if($('hl').checked)el.classList.add('run');const ws=document.querySelector('.ws');if(ws.scrollHeight>ws.clientHeight+4){const r=el.getBoundingClientRect(),w=ws.getBoundingClientRect();if(r.top<w.top+8||r.bottom>w.bottom-8)ws.scrollTo({top:ws.scrollTop+r.top-w.top-w.height/3,behavior:'smooth'})}}
+function mark(id){document.querySelectorAll('.run').forEach(e=>e.classList.remove('run'));const el=id&&document.querySelector(`#code [data-id="${id}"]`);if(!el)return;if($('hl').checked)el.classList.add('run');const ws=document.querySelector('.ws');if(ws.scrollHeight>ws.clientHeight+4){const r=el.getBoundingClientRect(),w=ws.getBoundingClientRect();if(r.top<w.top+8||r.bottom>w.bottom-8)ws.scrollTo({top:ws.scrollTop+r.top-w.top-w.height/3,behavior:'smooth'})}}
 function prog(){$('pg').style.width=(step/exp.length*100)+'%';$('cnt').textContent=`${step} / ${exp.length} adım`}
 function mon(v){const m=$('mon');if(!lv.vars.length||!$('vs').checked){m.innerHTML='';return}m.innerHTML=lv.vars.map(k=>`<span>${esc(k)}<b>${v&&k in v?v[k]:'–'}</b></span>`).join('')}
 function reset(){mon(null);step=0;pos={...lv.start};dir=ROT[exp[0]?.d]??90;busy=false;$('done').classList.remove('on');
  document.querySelectorAll('.cell.t').forEach(c=>c.classList.remove('t'));mark();place();prog()}
 function go(e){const b0=$('bot');if(e.w){b0.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>b0.style.transition=''))}pos={x:e.x,y:e.y};dir=ROT[e.d];step++;mon(e.v);document.querySelector(`[data-c="${e.x},${e.y}"]`)?.classList.add('t');mark(e.id);place();prog();const b=$('bot');b.classList.remove('fR','fL','fU','fD');void b.offsetWidth;b.classList.add('f'+e.d)}
 
-function press(d){if(watching||busy||!lv)return;if(step>=exp.length)return;const e=exp[step];
+function press(d){if(view!=='game'||!$('modal').hidden||watching||busy||!lv)return;if(step>=exp.length)return;const e=exp[step];
  if(d===e.d){go(e);$('msg').textContent='';if(step===exp.length)win();return}
  miss++;busy=true;$('err').textContent=`Hata: ${miss}`;
  const [dx,dy]={R:[1,0],L:[-1,0],U:[0,-1],D:[0,1]}[d];const c=document.querySelector(`[data-c="${(pos.x+dx+lv.cols)%lv.cols},${(pos.y+dy+lv.rows)%lv.rows}"]`);
  if(c){c.classList.remove('x');void c.offsetWidth;c.classList.add('x')}
  const b=$('bot');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');
- $('msg').textContent=`Bu adımda “${MV[e.d]}” olmalıydı. Robot başa dönüyor.`;
- if(miss>=2)$('watch').hidden=false;
+ $('msg').textContent=`Bu adımda “${MV[e.d]}” olmalıydı. Karakter başa dönüyor.`;
  timer=setTimeout(()=>{b.classList.remove('no');reset()},900)}
 
-function win(){mark();const st=watched?1:miss===0?3:miss<=2?2:1;S.done[S.i]=Math.max(S.done[S.i]||0,st);save();nav();
- $('stars').innerHTML=[0,1,2].map(k=>`<span>${k<st?'★':'☆'}</span>`).join('');const last=S.i>=LEVELS.length-1;$('next').hidden=last;
- const cd=$('cd');cd.classList.remove('go');cd.hidden=last;$('cdt').textContent=last?'Tüm bölümleri bitirdin!':'Sonraki bölüm 2 saniye içinde başlıyor';
+function win(){mark();const st=watched?1:miss===0?3:miss<=2?2:1;S.done[lv.n]=Math.max(S.done[lv.n]||0,st);save();nav();
+ const c=S.ch,last=li>=CL[c].length-1;
+ $('stars').innerHTML=[0,1,2].map(k=>`<span>${k<st?'★':'☆'}</span>`).join('');$('next').hidden=last;
+ const cd=$('cd');cd.classList.remove('go');cd.hidden=last;$('cdt').textContent=last?'Bölüm finali tamamlandı!':'Sonraki seviye 2 saniye içinde başlıyor';
  $('msg').textContent=watched?'Çözümü izledikten sonra tamamladın.':miss?`${miss} hatayla tamamladın.`:'Hiç hata yapmadan tamamladın!';
- timer=setTimeout(()=>{$('done').classList.add('on');if(!last){void cd.offsetWidth;cd.classList.add('go');timer=setTimeout(()=>load(S.i+1),2000)}},300)}
+ timer=setTimeout(()=>{$('done').classList.add('on');if(last){timer=setTimeout(()=>chapterEnd(c),1200)}else{void cd.offsetWidth;cd.classList.add('go');timer=setTimeout(()=>load(li+1),2000)}},300)}
 
-function watch(){clearTimeout(timer);reset();watching=true;watched=true;$('msg').textContent='Çözüm oynatılıyor. Blokları takip et.';let k=0;
+function watch(){if(!teacher)return;clearTimeout(timer);reset();watching=true;watched=true;$('msg').textContent='Çözüm oynatılıyor. Blokları takip et.';let k=0;
  const tick=()=>{if(k<exp.length){go(exp[k++]);timer=setTimeout(tick,520)}else{timer=setTimeout(()=>{watching=false;reset();$('msg').textContent='Şimdi sen dene!'},900)}};timer=setTimeout(tick,400)}
 
-$('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(b)load(+b.dataset.i)});
+/* ---------- chapter end, certificate ---------- */
+function chapterEnd(c){S.unl=Math.max(S.unl,Math.min(c+1,4));save();const k=CH[c],n=CL[c].length,st=chStars(c),hasNext=c<4;
+ modal(mhead(`${k.n} bölümü tamamlandı!`,`${chDone(c)} / ${n} seviye · ${st} / ${n*3} yıldız`)+`<div class="mb">
+  <div style="display:flex;align-items:center;gap:14px">${badge(c,72)}<div class="big-st">★ ${st}</div></div>
+  <p>${k.end} Başarı belgeni almak için adını yaz.</p>
+  <label class="fld" for="cname">Adın ve soyadın<input id="cname" maxlength="40" autocomplete="name" value="${esc(S.name||'')}"></label>
+  <canvas id="cv" class="cert" width="1684" height="1190" aria-label="Başarı belgesi önizlemesi"></canvas>
+  <p class="ferr" id="cmsg"></p>
+  <div class="mrow"><button class="btn" id="cpdf">PDF indir</button><button class="btn" id="cshare" hidden>Paylaş</button>
+   ${hasNext?`<button class="btn pri" id="cnext">${c===3?'Bonus bölüme geç':CH[c+1].n+' bölümüne geç'}</button>`:''}<button class="btn" id="cmenu">Menü</button></div></div>`,m=>{
+  const draw=()=>{S.name=m.querySelector('#cname').value.trim();save();drawCert(m.querySelector('#cv'),c,S.name)};
+  document.fonts?.load?.('900 40px Nunito').then(draw,draw);draw();
+  m.querySelector('#cname').addEventListener('input',draw);
+  const need=()=>{if(!S.name){m.querySelector('#cmsg').textContent='Önce adını yaz.';m.querySelector('#cname').focus();return false}m.querySelector('#cmsg').textContent='';return true};
+  m.querySelector('#cpdf').onclick=()=>{if(need())makePdf(c).then(p=>p.save(fname(c)),err=>m.querySelector('#cmsg').textContent=err)};
+  const sh=m.querySelector('#cshare');try{sh.hidden=!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]}))}catch(e){}
+  sh.onclick=()=>{if(need())makePdf(c).then(p=>{const f=new File([p.output('blob')],fname(c),{type:'application/pdf'});return navigator.share({files:[f],title:'Kod İzleyen başarı belgesi',text:`${S.name} – ${k.n} bölümü tamamlandı!`})}).catch(()=>{})};
+  m.querySelector('#cmenu').onclick=()=>{closeModal();showMenu()};
+  if(hasNext)m.querySelector('#cnext').onclick=()=>{closeModal();transition(c)}})}
+const fname=c=>`Kod-Izleyen-${CH[c].n.replace(/\s+/g,'-')}-${(S.name||'ogrenci').replace(/[^\p{L}\p{N}]+/gu,'-')}.pdf`;
+function drawCert(cv,c,name){const k=CH[c],x=cv.getContext('2d'),W=cv.width,H=cv.height,n=CL[c].length,st=chStars(c);
+ x.fillStyle='#fffdf7';x.fillRect(0,0,W,H);x.fillStyle=k.band;x.fillRect(0,0,W,150);x.fillRect(0,H-40,W,40);
+ x.strokeStyle=k.band;x.lineWidth=6;x.strokeRect(50,190,W-100,H-290);x.lineWidth=2;x.strokeRect(66,206,W-132,H-322);
+ x.fillStyle=k.ink;x.font='900 64px Nunito, sans-serif';x.textAlign='left';x.fillText('Kod İzleyen',70,98);
+ x.textAlign='right';x.font='800 40px Nunito, sans-serif';x.fillText(k.bonus?'Bonus bölüm':`${c+1}. bölüm`,W-70,96);
+ x.textAlign='center';x.fillStyle='#2a2d3a';x.font='900 92px Nunito, sans-serif';x.fillText('Başarı Belgesi',W/2,340);
+ x.font='700 38px Nunito, sans-serif';x.fillStyle='#6b7080';x.fillText('Bu belge',W/2,430);
+ let fs=110;x.font=`900 ${fs}px Nunito, sans-serif`;const nm=name||'Adını yaz';while(x.measureText(nm).width>W-300&&fs>50){fs-=6;x.font=`900 ${fs}px Nunito, sans-serif`}
+ x.fillStyle=name?'#2a2d3a':'#c4c7d0';x.fillText(nm,W/2,570);x.fillStyle=k.band;x.fillRect(W/2-420,600,840,6);
+ x.fillStyle='#2a2d3a';x.font='700 44px Nunito, sans-serif';x.fillText(`adlı öğrencinin ${k.n} bölümünü`,W/2,690);
+ x.fillText(`${n} seviye ve ${st} / ${n*3} yıldızla tamamladığını gösterir.`,W/2,752);
+ x.fillStyle='#e0a800';x.font='900 64px Nunito, sans-serif';x.fillText('★'.repeat(Math.max(1,Math.round(st/n))),W/2,850);
+ const d=new Date();x.fillStyle='#6b7080';x.font='700 34px Nunito, sans-serif';x.textAlign='left';x.fillText('Tarih: '+d.toLocaleDateString('tr-TR'),130,H-150);
+ x.textAlign='right';x.fillText('Eğitmen: ____________________',W-130,H-150);
+ x.save();x.translate(W/2,H-175);x.beginPath();x.arc(0,0,62,0,7);x.fillStyle='#fff';x.fill();x.lineWidth=6;x.strokeStyle=k.ink==='#ffffff'?k.band:k.ink;x.stroke();
+ x.beginPath();x.arc(0,0,46,0,7);x.fillStyle=k.band;x.fill();x.fillStyle=k.ink;x.textAlign='center';x.font='900 44px Nunito, sans-serif';x.fillText(k.bonus?'★':String(c+1),0,16);x.restore()}
+let jsp=null;
+function loadPdf(){if(window.jspdf)return Promise.resolve(window.jspdf);if(jsp)return jsp;
+ jsp=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=()=>window.jspdf?ok(window.jspdf):no('PDF aracı yüklenemedi.');s.onerror=()=>{jsp=null;no('PDF aracı yüklenemedi. İnternet bağlantını kontrol et.')};document.head.appendChild(s)});return jsp}
+function makePdf(c){return loadPdf().then(J=>{const cv=document.createElement('canvas');cv.width=1684;cv.height=1190;drawCert(cv,c,S.name);
+ const p=new J.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});p.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,297,210);return p})}
+
+/* ---------- chapter transition ---------- */
+function transition(c){const k=CH[c],nk=CH[c+1],t=$('trans');t.style.setProperty('--tb',k.band);t.style.setProperty('--ti',k.ink);t.style.setProperty('--nb',nk.band);
+ $('ttext').textContent=k.end;$('tsub').textContent=k.next;t.hidden=false;
+ const tc=t.querySelector('.tc');tc.style.animation='none';void tc.offsetWidth;tc.style.animation='';
+ setTimeout(()=>{t.style.setProperty('--ti',nk.ink);$('ttext').textContent=`${nk.n}`;$('tsub').textContent=`${CL[c+1].length} seviye · ${nk.topics}`},1900);
+ setTimeout(()=>{t.hidden=true;openCh(c+1,0)},3300)}
+
+/* ---------- teacher ---------- */
+function teacherUI(){$('tBtn').classList.toggle('on',teacher);$('tBtn').textContent=teacher?'Eğitmen ✓':'Eğitmen'}
+$('tBtn').onclick=()=>teacher?teacherPanel():teacherLogin();
+function teacherLogin(){modal(mhead('Eğitmen girişi','Bütün bölümleri açar, çözümleri gösterir')+`<form class="mb" id="tf"><label class="fld">Eğitmen adı<input id="tn" autocomplete="username" required></label><label class="fld">Şifre<input id="tp" type="password" autocomplete="current-password" required></label><p class="ferr" id="te"></p><div class="mrow"><button type="button" class="btn" data-x>Vazgeç</button><button class="btn pri">Giriş</button></div></form>`,m=>{
+ m.querySelector('[data-x]').onclick=closeModal;
+ m.querySelector('#tf').onsubmit=e=>{e.preventDefault();const h=sha256(m.querySelector('#tn').value.trim().toLocaleLowerCase('tr')+'|'+m.querySelector('#tp').value);
+  if(h===TH){teacher=true;try{sessionStorage.setItem('kiT','1')}catch(e){}teacherUI();teacherPanel();refresh()}else{m.querySelector('#te').textContent='Ad veya şifre yanlış.';m.querySelector('#tp').value=''}}})}
+function teacherPanel(){const base=location.href.split('#')[0];
+ modal(mhead('Eğitmen paneli','Bütün bölümler açık, “Çözümü izle” görünür')+`<div class="mb"><p><b>Başlangıç bağlantıları.</b> Öğrenci bu bağlantıyı açınca oyun o bölümden başlar; önceki bölümler geçilmiş sayılır.</p><div class="links">${CH.map((k,c)=>`<div><span class="lt">${k.n}</span><code>${esc(base)}#basla-${code(c)}</code><button class="btn" data-cp="${c}">Kopyala</button></div>`).join('')}</div><p class="ferr" id="cpm" style="color:var(--soft)"></p><div class="mrow"><button class="btn" data-out>Eğitmen çıkışı</button><button class="btn pri" data-x>Kapat</button></div></div>`,m=>{
+ m.querySelector('[data-x]').onclick=closeModal;
+ m.querySelector('[data-out]').onclick=()=>{teacher=false;try{sessionStorage.removeItem('kiT')}catch(e){}teacherUI();closeModal();refresh()};
+ m.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const t=`${base}#basla-${code(+b.dataset.cp)}`;navigator.clipboard?.writeText(t).then(()=>m.querySelector('#cpm').textContent=`${CH[+b.dataset.cp].n} bağlantısı kopyalandı.`,()=>m.querySelector('#cpm').textContent='Kopyalanamadı; bağlantıyı seçip kopyalayın.')})})}
+function refresh(){if(view==='menu')showMenu();else{$('watch').hidden=!teacher}}
+
+/* ---------- events ---------- */
+$('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(b)load(+b.dataset.k)});
+$('menuBtn').onclick=showMenu;
 document.querySelector('.pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b)press(b.dataset.d)});
 $('rst').onclick=()=>{clearTimeout(timer);watching=false;reset();$('msg').textContent='Baştan başladın.'};
-$('watch').onclick=watch;$('again').onclick=()=>{clearTimeout(timer);load(S.i)};$('next').onclick=()=>{clearTimeout(timer);load(S.i+1)};
+$('watch').onclick=watch;$('again').onclick=()=>{clearTimeout(timer);load(li)};$('next').onclick=()=>{clearTimeout(timer);load(li+1)};
 $('vs').onchange=()=>mon(step?exp[step-1].v:null);$('hl').onchange=()=>{if(!$('hl').checked)mark()};
-const K={ArrowRight:'R',ArrowLeft:'L',ArrowUp:'U',ArrowDown:'D'};
-document.addEventListener('keydown',e=>{const d=K[e.key];if(!d)return;if(e.target.closest&&e.target.closest('input,textarea'))return;e.preventDefault();press(d)});
+const KEYS={ArrowRight:'R',ArrowLeft:'L',ArrowUp:'U',ArrowDown:'D'};
+document.addEventListener('keydown',e=>{const d=KEYS[e.key];if(!d)return;if(e.target.closest&&e.target.closest('input,textarea'))return;if(view!=='game'||!$('modal').hidden)return;e.preventDefault();press(d)});
+function route(){const h=location.hash.slice(1);
+ let m=h.match(/^basla-([0-9a-f]{8})$/);if(m){const c=CH.findIndex((_,i)=>code(i)===m[1]);if(c>=0){S.unl=Math.max(S.unl,c);save();openCh(c,0);return}}
+ m=h.match(/^bolum-([1-5])$/);if(m){const c=+m[1]-1;if(isOpen(c)){openCh(c);return}showMenu();lockedMsg(c);return}
+ showMenu()}
+window.addEventListener('hashchange',route);
 window.claude?.hot?.snapshot?.(()=>S);
-const start=d=>{if(d&&d.done)S=d;load(Math.min(S.i||0,LEVELS.length-1))};
+const start=d=>{if(d&&d.v===2)S={...S,...d};teacherUI();route()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
 }
 </script>

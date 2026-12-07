@@ -9,14 +9,16 @@
 ![Kod İzleyen ekran görüntüsü: solda blok programı, sağda renkli tahta ve kare karakter](ekran-goruntusu.png)
 
 ## Özellikler
-- 100 bölüm, 10 konu: sıralı komutlar, tekrarla, iç içe döngü, eğer / değilse / değil, olana kadar tekrarla, kendi bloğunu tanımlama, özyineleme, değişkenler bunları karıştıran zor “Usta” bölümleri ve 75–100 arası çok zor “Efsane” bölümleri (Collatz, EBOB, asal ve kare sayılar, ikili sayı, rakam yürüyüşü, sarmallar, büyük labirentler)
-- Değişken blokları: “değişkenini … yap”, “değişkenini … değiştir”, karşılaştırma (>, <, =), “ve / veya”, toplama, çıkarma, çarpma, bölme, mod; değişkenlerin anlık değeri tahtanın üstünde gösterilir (kapatılabilir)
-- Karakter her adımda gittiği yöne doğru takla atarak bir sonraki kareye geçer
-- Kenardan geçiş: karakter tahtanın kenarından çıkınca karşı kenardan girer
-- Koşullar karakterin o an durduğu karenin rengine bakar (orijinal oyunun renkleri)
-- Yanlış adımda başa dönme, iki hatadan sonra “Çözümü izle”
-- Bölüm sonunda yıldızlar ve 2 saniye sonra otomatik geçiş; ilerleme tarayıcıda saklanır
-- Klavye ok tuşları ve dokunmatik yön tuşları
+- **4 bölüm + Bonus, toplam 125 seviye:** Çırak (30), Kaşif (30), Usta (30), Efsane (25) ve dört bölümü bitirene açılan Bonus: Dallanan Yollar (10)
+- **Ana menü:** her bölüm için ilerleme çubuğu, toplam yıldız ve kilit durumu; her bölüm ayrı sıfırlanabilir
+- **Kilitli ilerleme:** her bölüm, bir öncekinin finali bitince açılır
+- **Bölüm açılış ekranı:** o bölümde öğrenilecek blokların örnekleri
+- **Bölüm geçişi:** final bitince kısa bir mesaj ve sayfa rengi yeni bölümün rengine döner (turuncu → turkuaz → mor → koyu kırmızı → yeşil)
+- **Başarı belgesi:** her bölüm sonunda öğrencinin adıyla; PDF olarak indirilir, telefon ve tablette paylaşılabilir
+- **Eğitmen girişi:** bütün bölümleri açar, "Çözümü izle" düğmesini gösterir ve öğrencileri istenen bölümden başlatan bağlantılar verir
+- Mavi hareket, turuncu kontrol, açık mavi algılama, yeşil operatör, koyu turuncu değişken ve pembe "bloklarım" blokları; değişken değerlerini gösteren kutucuklar
+- Karakter her adımda takla atarak ilerler; kenardan çıkınca karşı kenardan girer
+- Klavye ok tuşları ve dokunmatik yön tuşları; telefonda kod, tahta ve tuşlar tek ekranda
 
 ## Nasıl oynanır
 1. Soldaki blok programını yukarıdan aşağıya oku.
@@ -27,120 +29,167 @@
 6. Yanlış tuşa basarsan karakter başa döner. Bütün yolu doğru yürütünce bölüm biter.
 
 ## Öğretmenler için
-- **Kurulum yok:** Bağlantıyı paylaşın ya da `index.html` dosyasını akıllı tahtada açın. İnternet yalnızca yazı tipi için gerekir; çevrimdışı da çalışır.
-- **Süre:** İlk 20 bölüm yaklaşık bir ders saatine uygundur (Hour of Code / CodeWeek etkinlikleri için). Bölümlerin tamamı birkaç ders sürer.
-- **Bölüm seçimi:** Üstteki numaralardan istediğiniz bölüme geçebilirsiniz; bütün bölümler açıktır. Konu grupları çizgilerle ayrılmıştır.
-- **Yıldızlar:** Hatasız 3 yıldız, 1–2 hata 2 yıldız, daha fazla hata ya da çözümü izledikten sonra 1 yıldız. İlerleme o bilgisayarın tarayıcısında saklanır.
-- **Değişken değerlerini göster:** Değişkenli bölümlerde tahtanın üstündeki kutucuklar her adımdan sonra değerleri gösterir. Öğrencinin değerleri kafasında izlemesini isterseniz kapatın.
-- **Çalışan bloğu parlat:** Açıkken her doğru adımda o adımı yapan blok parlar. Daha zorlayıcı olsun isterseniz kapatın.
-- **İpuçları:** Cevap vermek yerine öğrenciye “şu an hangi bloktasın?” ve “karakter hangi renkte duruyor?” diye sorun. Uzun bölümlerde yolu kâğıda kare kare çizdirmek işe yarar.
-- **mBlock bağlantısı:** Bloklar mBlock/Scratch'teki karşılıklarıyla aynı renk ve adlardadır: hareket (mavi), kontrol (turuncu), algılama (açık mavi), operatörler (yeşil), değişkenler (koyu turuncu), bloklarım (pembe). Orijinal oyundaki `iken` döngüsü, mBlock'ta olduğu gibi “… olana kadar tekrarla” ile ve koşulu tersine çevrilerek gösterilir.
+- **Kurulum yok:** bağlantıyı paylaşın ya da `index.html` dosyasını akıllı tahtada açın.
+- **Eğitmen girişi:** sağ üstteki "Eğitmen" düğmesiyle. Giriş yapılınca bütün bölümler açılır ve "Çözümü izle" görünür. Giriş yalnızca o tarayıcı sekmesi açıkken geçerlidir.
+- **Başlangıç bağlantıları:** eğitmen panelinde her bölüm için bir bağlantı vardır. Öğrenci bu bağlantıyı açınca oyun o bölümden başlar, önceki bölümler geçilmiş sayılır. Bağlantıyı alan herkes o bölümden başlayabilir.
+- **İlerleme cihazda kalır:** yıldızlar ve kilitler tarayıcıda saklanır; başka bir cihazda ilerleme gelmez.
+- **Güvenlik notu:** oyun sunucusu olmayan, herkese açık bir sayfadır. Eğitmen şifresi kodda açık yazılmaz (yalnızca özeti vardır), ama bu gerçek bir güvenlik sağlamaz; sınıf içi kullanım içindir.
+- **Süre:** Çırak ve Kaşif yaklaşık birer ders saati, Usta 45 dakika, Efsane bir ders saatinden uzun sürer.
+- **İpuçları:** cevap vermek yerine "şu an hangi bloktasın?" ve "karakter hangi renkte duruyor?" diye sorun. Uzun bölümlerde yolu kâğıda çizdirmek işe yarar.
 
 ## Bölümler
-| # | Konu | Bölüm | Tahta | Adım |
+
+### Çırak (30 seviye)
+
+| # | Konu | Seviye | Tahta | Adım |
 |---|---|---|---|---|
 | 1 | Sıralı | İlk adımlar | 8×6 | 3 |
 | 2 | Sıralı | Köşeyi dön | 8×6 | 5 |
 | 3 | Sıralı | Geri geri | 8×6 | 7 |
 | 4 | Sıralı | Kare çiz | 8×6 | 7 |
 | 5 | Sıralı | Uzun yol | 8×6 | 9 |
-| 6 | Tekrarla | Dünya yuvarlak | 5×1 | 7 |
-| 7 | Tekrarla | Alttan çık, üstten gir | 3×4 | 7 |
-| 8 | Tekrarla | Beş adım | 8×6 | 5 |
-| 9 | Tekrarla | Merdiven | 8×6 | 8 |
-| 10 | Tekrarla | Önce ve sonra | 8×6 | 9 |
-| 11 | Tekrarla | Sayıya dikkat | 8×6 | 7 |
-| 12 | Tekrarla | Aşağı in | 8×6 | 7 |
-| 13 | Tekrarla | Geri sayım | 8×6 | 9 |
-| 14 | Tekrarla | İkişer ikişer | 8×6 | 8 |
-| 15 | Tekrarla | Üçlü paket | 8×6 | 9 |
-| 16 | İç içe | Basamaklar | 8×6 | 9 |
-| 17 | İç içe | Testere | 8×6 | 16 |
-| 18 | İç içe | Kale duvarı | 10×6 | 15 |
-| 19 | İç içe | Sarmal | 8×6 | 20 |
-| 20 | İç içe | Üç katlı | 8×6 | 14 |
-| 21 | İç içe | Dalga | 8×6 | 18 |
-| 22 | Eğer | Turuncu çeker | 5×2 | 13 |
-| 23 | Eğer | Gel git | 2×5 | 12 |
-| 24 | Eğer | Kırmızıda in | 8×6 | 6 |
-| 25 | Eğer | Mavi zıplatır | 8×6 | 8 |
-| 26 | Eğer | Tersini düşün | 8×6 | 6 |
-| 27 | Eğer | Üç yol | 8×6 | 7 |
-| 28 | Eğer | Sarı kare | 8×6 | 5 |
-| 29 | Eğer | Mavi geri iter | 8×6 | 11 |
-| 30 | Eğer | Değil değil | 8×6 | 5 |
-| 31 | Eğer | İki renk | 8×6 | 8 |
-| 32 | Eğer | Döngüde karar | 8×6 | 9 |
-| 33 | Olana kadar | Yeşili bul | 8×6 | 6 |
-| 34 | Olana kadar | Engelden kaç | 8×6 | 8 |
-| 35 | Olana kadar | Aşağı kay | 8×6 | 5 |
-| 36 | Olana kadar | Çapraz | 8×6 | 8 |
-| 37 | Olana kadar | Zıplayarak | 8×6 | 8 |
-| 38 | Olana kadar | Döngü içinde döngü | 8×6 | 7 |
-| 39 | Olana kadar | Mora ulaş | 6×9 | 15 |
-| 40 | Olana kadar | Paket paket | 8×6 | 6 |
-| 41 | Bloklar | Kendi bloğun | 8×6 | 7 |
-| 42 | Bloklar | Zikzak | 8×6 | 13 |
-| 43 | Bloklar | Blok içinde blok | 8×6 | 9 |
-| 44 | Bloklar | Kare blok | 8×6 | 14 |
-| 45 | Bloklar | Döngülü blok | 8×6 | 8 |
-| 46 | Bloklar | Tırmanış | 8×6 | 10 |
-| 47 | Bloklar | Akıllı blok | 8×6 | 6 |
-| 48 | Bloklar | İki blok | 8×6 | 8 |
-| 49 | Özyineleme | Git ve dön | 8×6 | 6 |
-| 50 | Özyineleme | Koyu yol | 9×5 | 12 |
-| 51 | Özyineleme | Yeşile koş | 8×6 | 6 |
-| 52 | Özyineleme | Tırman ve dön | 8×6 | 8 |
-| 53 | Özyineleme | Ayna | 8×6 | 7 |
-| 54 | Özyineleme | Kat kat | 8×6 | 8 |
-| 55 | Değişkenler | Sayaç | 8×6 | 3 |
-| 56 | Değişkenler | Değiştir | 8×6 | 6 |
-| 57 | Değişkenler | Büyüyen adım | 8×6 | 9 |
-| 58 | Değişkenler | Geri sayım | 8×6 | 5 |
-| 59 | Değişkenler | Eşik | 8×6 | 6 |
-| 60 | Değişkenler | Renk sayacı | 8×6 | 8 |
-| 61 | Değişkenler | İki değişken | 8×6 | 11 |
-| 62 | Değişkenler | Değişkenli blok | 8×6 | 9 |
-| 63 | Değişkenler | Ve | 8×6 | 7 |
-| 64 | Usta | Son görev | 8×6 | 11 |
-| 65 | Usta | Final | 10×6 | 13 |
-| 66 | Usta | Sayan robot | 8×6 | 8 |
-| 67 | Usta | Sarı hızlandırır | 8×6 | 13 |
-| 68 | Usta | Merdiven ve dönüş | 8×6 | 9 |
-| 69 | Usta | Topla ve dön | 8×6 | 9 |
-| 70 | Usta | Ya da | 8×6 | 7 |
-| 71 | Usta | Fibonacci merdiveni | 8×6 | 11 |
-| 72 | Usta | Pembe say | 8×6 | 8 |
-| 73 | Usta | Büyüyen kareler | 8×6 | 24 |
-| 74 | Usta | Büyük final | 8×6 | 8 |
-| 75 | Efsane | Tek mi çift mi | 8×6 | 8 |
-| 76 | Efsane | Rakam yürüyüşü | 10×6 | 9 |
-| 77 | Efsane | Çarpım merdiveni | 8×6 | 10 |
-| 78 | Efsane | Üçte bir | 8×6 | 10 |
-| 79 | Efsane | EBOB | 8×6 | 7 |
-| 80 | Efsane | Renkli labirent | 10×8 | 28 |
-| 81 | Efsane | Kenar ustası | 4×4 | 30 |
-| 82 | Efsane | Sıfıra dikkat | 10×8 | 10 |
-| 83 | Efsane | Kare sayılar | 10×6 | 10 |
-| 84 | Efsane | Collatz | 12×8 | 16 |
-| 85 | Efsane | Pembe zinciri | 10×6 | 10 |
-| 86 | Efsane | Sarmal | 10×10 | 42 |
-| 87 | Efsane | Dönen yön | 10×10 | 28 |
-| 88 | Efsane | İkiye katla | 5×5 | 19 |
-| 89 | Efsane | Sayan labirent | 12×8 | 28 |
-| 90 | Efsane | Bölünebilme | 8×6 | 8 |
-| 91 | Efsane | İkili sayı | 10×8 | 20 |
-| 92 | Efsane | Asal adımlar | 8×6 | 8 |
-| 93 | Efsane | Hız ve fren | 12×8 | 15 |
-| 94 | Efsane | İçe sarmal | 8×8 | 30 |
-| 95 | Efsane | Gizli harita | 12×8 | 18 |
-| 96 | Efsane | Kesirli dönüş | 12×6 | 19 |
-| 97 | Efsane | Gizli harita 2 | 12×8 | 15 |
-| 98 | Efsane | Sayı labirenti | 12×8 | 13 |
-| 99 | Efsane | Dört renk labirenti | 12×10 | 33 |
-| 100 | Efsane | Efsane final | 12×10 | 35 |
+| 6 | Tekrarla | Beş adım | 8×6 | 5 |
+| 7 | Tekrarla | Merdiven | 8×6 | 8 |
+| 8 | Tekrarla | Önce ve sonra | 8×6 | 9 |
+| 9 | Tekrarla | Sayıya dikkat | 8×6 | 7 |
+| 10 | Tekrarla | Geri sayım | 8×6 | 9 |
+| 11 | Tekrarla | Üçlü paket | 8×6 | 9 |
+| 12 | Tekrarla | Dünya yuvarlak | 5×1 | 7 |
+| 13 | Tekrarla | Alttan çık, üstten gir | 3×4 | 7 |
+| 14 | İç içe | Basamaklar | 8×6 | 9 |
+| 15 | İç içe | Testere | 8×6 | 16 |
+| 16 | İç içe | Kale duvarı | 10×6 | 15 |
+| 17 | İç içe | Sarmal | 8×6 | 20 |
+| 18 | İç içe | Üç katlı | 8×6 | 14 |
+| 19 | İç içe | Dalga | 8×6 | 18 |
+| 20 | İç içe | Uzun basamak | 8×6 | 10 |
+| 21 | Eğer | Kırmızıda in | 8×6 | 6 |
+| 22 | Eğer | Mavi zıplatır | 8×6 | 8 |
+| 23 | Eğer | Tersini düşün | 8×6 | 6 |
+| 24 | Eğer | Değil değil | 8×6 | 5 |
+| 25 | Eğer | Üç yol | 8×6 | 7 |
+| 26 | Eğer | İki renk | 8×6 | 8 |
+| 27 | Eğer | Mavi geri iter | 8×6 | 11 |
+| 28 | Eğer | Döngüde karar | 8×6 | 9 |
+| 29 | Eğer | Turuncu çeker | 5×2 | 13 |
+| 30 | Eğer | Gel git | 2×5 | 12 |
 
-Bölüm 22, 23, 39 ve 50 orijinal Compute It oyunundaki bölümlerin uyarlamasıdır; çözümleri orijinaliyle aynıdır.
+### Kaşif (30 seviye)
+
+| # | Konu | Seviye | Tahta | Adım |
+|---|---|---|---|---|
+| 1 | İç içe | Çift testere | 10×6 | 16 |
+| 2 | İç içe | Kutu içinde kutu | 8×6 | 12 |
+| 3 | İç içe | Üçlü merdiven | 8×6 | 21 |
+| 4 | İç içe | Dağ ve vadi | 10×6 | 16 |
+| 5 | Eğer | Renkli testere | 10×6 | 12 |
+| 6 | Eğer | Döngüde üç yol | 10×6 | 10 |
+| 7 | Eğer | Yeşilde değil | 8×6 | 12 |
+| 8 | Eğer | Karar zinciri | 8×6 | 10 |
+| 9 | Olana kadar | Yeşili bul | 8×6 | 6 |
+| 10 | Olana kadar | Engelden kaç | 8×6 | 8 |
+| 11 | Olana kadar | Aşağı kay | 8×6 | 5 |
+| 12 | Olana kadar | Çapraz | 8×6 | 8 |
+| 13 | Olana kadar | Zıplayarak | 8×6 | 8 |
+| 14 | Olana kadar | Döngü içinde döngü | 8×6 | 7 |
+| 15 | Olana kadar | Paket paket | 8×6 | 6 |
+| 16 | Olana kadar | Mora ulaş | 6×9 | 15 |
+| 17 | Bloklar | Kendi bloğun | 8×6 | 7 |
+| 18 | Bloklar | Zikzak | 8×6 | 13 |
+| 19 | Bloklar | Blok içinde blok | 8×6 | 9 |
+| 20 | Bloklar | Kare blok | 8×6 | 14 |
+| 21 | Bloklar | Döngülü blok | 8×6 | 8 |
+| 22 | Bloklar | Tırmanış | 8×6 | 10 |
+| 23 | Bloklar | Akıllı blok | 8×6 | 6 |
+| 24 | Özyineleme | Git ve dön | 8×6 | 6 |
+| 25 | Özyineleme | Koyu yol | 9×5 | 12 |
+| 26 | Özyineleme | Tırman ve dön | 8×6 | 8 |
+| 27 | Özyineleme | Ayna | 8×6 | 7 |
+| 28 | Özyineleme | Kat kat | 8×6 | 8 |
+| 29 | Usta | Son görev | 8×6 | 11 |
+| 30 | Usta | Final | 10×6 | 13 |
+
+### Usta (30 seviye)
+
+| # | Konu | Seviye | Tahta | Adım |
+|---|---|---|---|---|
+| 1 | Değişkenler | Sayaç | 8×6 | 3 |
+| 2 | Değişkenler | Değiştir | 8×6 | 6 |
+| 3 | Değişkenler | Büyüyen adım | 8×6 | 9 |
+| 4 | Değişkenler | Sıfıra kadar | 8×6 | 5 |
+| 5 | Değişkenler | Eşik | 8×6 | 6 |
+| 6 | Değişkenler | Renk sayacı | 8×6 | 8 |
+| 7 | Değişkenler | İki değişken | 8×6 | 11 |
+| 8 | Değişkenler | Değişkenli blok | 8×6 | 9 |
+| 9 | Değişkenler | Ve | 8×6 | 7 |
+| 10 | Değişkenler | Sayarak git | 8×6 | 9 |
+| 11 | Değişkenler | Yeşili say | 10×6 | 12 |
+| 12 | Değişkenler | Ve koşulu | 8×6 | 6 |
+| 13 | Değişkenler | Adım bloğu | 8×6 | 9 |
+| 14 | Değişkenler | Karar bloğu | 8×6 | 8 |
+| 15 | Değişkenler | Git gel | 8×6 | 15 |
+| 16 | Usta | Sayan robot | 8×6 | 8 |
+| 17 | Usta | Sarı hızlandırır | 8×6 | 13 |
+| 18 | Usta | Merdiven ve dönüş | 8×6 | 9 |
+| 19 | Usta | Topla ve dön | 8×6 | 9 |
+| 20 | Usta | Ya da | 8×6 | 7 |
+| 21 | Usta | Fibonacci merdiveni | 8×6 | 11 |
+| 22 | Usta | Pembe say | 8×6 | 8 |
+| 23 | Usta | Büyüyen kareler | 8×6 | 24 |
+| 24 | Usta | Büyük final | 8×6 | 8 |
+| 25 | Efsane | Tek mi çift mi | 8×6 | 8 |
+| 26 | Efsane | Üçte bir | 8×6 | 10 |
+| 27 | Efsane | Çarpım merdiveni | 8×6 | 10 |
+| 28 | Efsane | Rakam yürüyüşü | 10×6 | 9 |
+| 29 | Efsane | Asal adımlar | 8×6 | 8 |
+| 30 | Efsane | EBOB | 8×6 | 7 |
+
+### Efsane (25 seviye)
+
+| # | Konu | Seviye | Tahta | Adım |
+|---|---|---|---|---|
+| 1 | Efsane | Sıfıra dikkat | 10×8 | 10 |
+| 2 | Efsane | Kare sayılar | 10×6 | 10 |
+| 3 | Efsane | Bölünebilme | 8×6 | 8 |
+| 4 | Efsane | Collatz | 12×8 | 16 |
+| 5 | Efsane | İkili sayı | 10×8 | 20 |
+| 6 | Efsane | Kesirli dönüş | 12×6 | 19 |
+| 7 | Efsane | Kenar ustası | 4×4 | 30 |
+| 8 | Efsane | İkiye katla | 5×5 | 19 |
+| 9 | Efsane | Büyük sarmal | 10×10 | 42 |
+| 10 | Efsane | Dönen yön | 10×10 | 28 |
+| 11 | Efsane | İçe sarmal | 8×8 | 30 |
+| 12 | Efsane | Pembe zinciri | 10×6 | 10 |
+| 13 | Efsane | Hız ve fren | 12×8 | 15 |
+| 14 | Efsane | Gizli harita | 12×8 | 18 |
+| 15 | Efsane | Gizli harita 2 | 12×8 | 15 |
+| 16 | Efsane | Sayı labirenti | 12×8 | 13 |
+| 17 | Efsane | Renkli labirent | 10×8 | 28 |
+| 18 | Efsane | Sayan labirent | 12×8 | 28 |
+| 19 | Efsane | Dört renk labirenti | 12×10 | 33 |
+| 20 | Efsane | Tek çift merdiven | 10×8 | 10 |
+| 21 | Efsane | Çarpım tablosu | 6×10 | 12 |
+| 22 | Efsane | Rakam tek çift | 10×8 | 7 |
+| 23 | Efsane | Kalanlı yürüyüş | 10×8 | 12 |
+| 24 | Efsane | Usta labirenti | 12×10 | 33 |
+| 25 | Efsane | Efsane final | 12×10 | 35 |
+
+### Bonus: Dallanan Yollar (10 seviye)
+
+| # | Konu | Seviye | Tahta | Adım |
+|---|---|---|---|---|
+| 1 | Dallanan | Tek ve çift | 10×6 | 9 |
+| 2 | Dallanan | Ping pong | 8×6 | 12 |
+| 3 | Dallanan | Kat sayısı | 12×6 | 18 |
+| 4 | Dallanan | Merdiven (n) | 8×6 | 18 |
+| 5 | Dallanan | Basamak toplamı | 12×6 | 18 |
+| 6 | Dallanan | Ağaç ve renk | 8×8 | 18 |
+| 7 | Dallanan | Hanoi'nin izi | 10×6 | 21 |
+| 8 | Dallanan | Fibonacci ağacı | 10×6 | 22 |
+| 9 | Dallanan | Ağaç | 6×6 | 28 |
+| 10 | Dallanan | Üçlü dallanma | 6×6 | 52 |
+
+Çırak'taki "Turuncu çeker" ve "Gel git", Kaşif'teki "Mora ulaş" ve "Koyu yol" orijinal Compute It oyunundaki bölümlerin uyarlamasıdır.
 
 ## Dosyalar
 - `index.html`: oyunun tamamı (HTML, CSS ve JavaScript tek dosyada)
