@@ -6,7 +6,7 @@
 
 **Oyna:** https://mehmetdoqan.github.io/computeit_scratch/
 
-![Kod İzleyen ekran görüntüsü: solda blok programı, sağda renkli tahta ve kare karakter](ekran-goruntusu.png)
+![Kod İzleyen ana menüsü: Çırak, Kaşif, Usta, Efsane ve Bonus bölüm kartları; ilerleme, yıldızlar ve kilitler (örnek ilerlemeyle)](ekran-goruntusu.png)
 
 ## Özellikler
 - **4 bölüm + Bonus, toplam 125 seviye:** Çırak (30), Kaşif (30), Usta (30), Efsane (25) ve dört bölümü bitirene açılan Bonus: Dallanan Yollar (10)
